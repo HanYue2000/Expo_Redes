@@ -2,7 +2,7 @@
 title: "Trabajo Final — Troubleshooting sobre el diagrama"
 tags: [universidad, viii-semestre, redes-ii, trabajo-final, troubleshooting, escenarios]
 created: 2026-12-11
-modified: 2026-12-11
+modified: 2026-12-12
 node_size: 8
 ---
 
@@ -61,15 +61,15 @@ Estos escenarios afectan a los enlaces hacia Internet y a la VPN. En el diagrama
 
 **Qué pasa:** el proveedor de fibra de Juliaca deja de funcionar (por ejemplo, un cable cortado en la calle).
 
-**Qué deja de funcionar:** durante unos segundos, Juliaca pierde Internet y la VPN con la planta.
+**Qué deja de funcionar:** la **VPN con la planta, hasta que vuelva la fibra**. Internet de Juliaca solo se corta unos segundos.
 
-**Qué sigue funcionando:** la red interna de Juliaca (las PCs se ven entre sí y con los servidores) y la planta completa, que trabaja con su propio enlace.
+**Qué sigue funcionando:** la red interna de Juliaca, su salida a Internet por el 4G y la planta completa, que sigue registrando el acopio sin conexión.
 
-**Por qué:** el router de Juliaca **comprueba periódicamente** si el proveedor responde. Al ver que no, activa la **ruta de respaldo por 4G**: el tráfico de Internet sale por ahí y la planta vuelve a conectarse a Juliaca.
+**Por qué:** el router de Juliaca **comprueba periódicamente** si el proveedor responde y, al ver que no, activa la **ruta de respaldo por 4G**. Pero el 4G **no tiene IP pública fija** (el operador móvil usa CGNAT). La VPN siempre llega a la IP fija de Juliaca; sin ella, las dos sedes quedan detrás de CGNAT y **ninguna puede recibir el túnel**.
 
-**Cómo se detecta:** el monitoreo avisa de que se activó el respaldo; el registro de eventos guarda la hora.
+**Cómo se detecta:** el monitoreo avisa de que se activó el respaldo y de que la VPN está caída; el registro de eventos guarda la hora.
 
-**Lo que hay que decir:** "El servicio continúa por el 4G, más lento. Como el 4G tiene menos velocidad, se puede limitar el Wi‑Fi de visitantes mientras dure la falla. Al volver la fibra, el tráfico regresa solo."
+**Lo que hay que decir:** "Juliaca sigue navegando por el 4G, pero la VPN no puede volver porque Juliaca perdió su IP fija. Es un riesgo aceptado: la planta sigue registrando el acopio sin conexión y sincroniza cuando vuelve la fibra. Pagar una segunda IP fija solo para este caso sería sobredimensionar."
 
 ### E2 — Se cae el enlace principal de la planta
 
@@ -282,7 +282,7 @@ La tabla reúne los quince escenarios. **Escenario** es lo que falla; **Qué se 
 
 | # | Escenario | Qué se interrumpe | Qué sigue funcionando | Qué lo cubre en el diseño |
 |---|---|---|---|---|
-| E1 | Se corta la fibra de Juliaca | Unos segundos de Internet y VPN | Red interna y planta | 4G de respaldo |
+| E1 | Se corta la fibra de Juliaca | La VPN, hasta que vuelva la fibra | Internet por 4G, red interna y planta (acopio sin conexión) | 4G de respaldo; acopio local |
 | E2 | Se cae el enlace de la planta | Unos segundos de Internet y VPN | **El acopio** y Juliaca | 4G de respaldo; servicios locales |
 | E3 | Se cae la VPN | Comunicación entre sedes | Internet y red local de cada sede | La planta reconecta sola |
 | E4 | Se traduce el tráfico entre sedes | Comunicación entre sedes | Internet | Excepción de NAT |
