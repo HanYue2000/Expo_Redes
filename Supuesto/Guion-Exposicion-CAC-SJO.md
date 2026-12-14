@@ -2,7 +2,7 @@
 title: "Guion de la exposición — CAC San Juan del Oro"
 tags: [universidad, viii-semestre, redes-ii, trabajo-final, supuesto, exposicion]
 created: 2026-12-12
-modified: 2026-12-12
+modified: 2026-12-13
 node_size: 8
 ---
 
@@ -94,7 +94,7 @@ Guion de `Presentacion-CAC-SJO.pptx`: **10 diapositivas en 15 minutos**. Para ca
 
 ## 3. Antes de entregar (miércoles 16, sin esperar a las 23:50)
 
-- [ ] Abrir `Topologia-CAC-SJO.drawio` en draw.io y revisar las tres páginas.
+- [ ] Abrir `Topologia-CAC-SJO-Iconos.drawio` en draw.io y revisar las tres páginas.
 - [ ] Abrir `Presentacion-CAC-SJO.pptx` y comprobar que se ven el diagrama y las notas del orador.
 - [ ] Si se hizo la entrevista, actualizar los supuestos confirmados (ver el registro).
 - [ ] Subir el `.drawio` y el `.pptx` al aula virtual; otro integrante comprueba que se descargan bien.

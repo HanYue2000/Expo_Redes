@@ -2,7 +2,7 @@
 title: "Informe técnico — Red de dos sedes para la CAC San Juan del Oro"
 tags: [universidad, viii-semestre, redes-ii, trabajo-final, supuesto, informe]
 created: 2026-12-12
-modified: 2026-12-12
+modified: 2026-12-13
 node_size: 8
 ---
 
@@ -12,7 +12,7 @@ node_size: 8
 
 **Curso:** Redes II — Universidad Nacional de Juliaca, 2026-II · **Tema:** 09, Cafetalero
 **Integrantes:** Aguirre Halanoca Deyvi Gianpool · Cartagena Quispe Jefferson Omar · Churata Callata Younel Alvaro
-**Entregables:** `Topologia-CAC-SJO.drawio` (3 páginas) y `Presentacion-CAC-SJO.pptx` (10 diapositivas)
+**Entregables:** `Topologia-CAC-SJO-Iconos.drawio` (3 páginas) y `Presentacion-CAC-SJO.pptx` (10 diapositivas)
 
 > [!note] Versión con supuestos
 > Este informe describe el trabajo **terminado** con los datos públicos de la cooperativa. Lo que aún no se ha confirmado con ella está marcado con **(S)** y figura en el [[Registro-Supuestos-CAC-SJO|registro de supuestos]].

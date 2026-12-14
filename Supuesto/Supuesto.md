@@ -19,7 +19,8 @@ Esta carpeta contiene el **trabajo final completo, listo para entregar**, hecho 
 1. Trabajo_Final/
    1.1. Supuesto/
        1.1.1. Supuesto.md ← esta nota
-       1.1.2. Topologia-CAC-SJO.drawio ← **entregable 1**: diagrama de 3 páginas
+       1.1.2. Topologia-CAC-SJO-Iconos.drawio ← **entregable 1**: diagrama de 3 páginas, con iconos Cisco y franjas por capa
+       1.1.2.1. Topologia-CAC-SJO.drawio ← versión anterior, con cajas (no se entrega)
        1.1.3. Presentacion-CAC-SJO.pptx ← **entregable 2**: 10 diapositivas con notas del orador
        1.1.4. Informe-Tecnico-CAC-SJO.md (y su `.docx` y `.pdf`)
        1.1.5. Registro-Supuestos-CAC-SJO.md
@@ -37,11 +38,13 @@ Esta carpeta contiene el **trabajo final completo, listo para entregar**, hecho 
 
 ## El diagrama
 
-`Topologia-CAC-SJO.drawio` tiene tres páginas:
+`Topologia-CAC-SJO-Iconos.drawio` tiene tres páginas:
 
 1. **1 - HLD:** las dos sedes con nombres, puertos, IP de gestión, enlaces con su norma, firewall marcado y leyenda.
 2. **2 - LLD:** tablas de VLAN y VLSM, conexiones y puertos, rutas estáticas, otras redes y la matriz de acceso del firewall.
 3. **3 - Troubleshooting:** el mismo diagrama con los 15 puntos de falla (E1 a E15) y su tabla de respuestas.
+
+Usa los **iconos Cisco** que draw.io trae incluidos, como el ejemplo de la rúbrica. `Topologia-CAC-SJO.drawio` es la versión anterior, con cajas.
 
 ## Diferencias con el diseño de las notas TF
 
