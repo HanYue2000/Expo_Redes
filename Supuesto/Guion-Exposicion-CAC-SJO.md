@@ -30,13 +30,17 @@ Las diapositivas 1 y 2 suman **3,5 minutos de negocio** antes de hablar de equip
 
 ### Puntos individuales (12 de los 20)
 
-La nota individual tiene cuatro partes: exposición 2, dominio conceptual 3, justificación técnica 3 y **troubleshooting 4**. Para el dominio, los tres deben poder responder cualquier pregunta del guion. Cada uno responde a fondo por su parte:
+La nota individual tiene cuatro partes: exposición 2, dominio conceptual 3, justificación técnica 3 y **troubleshooting 4**.
 
-| Integrante | Troubleshooting: escenarios E que señala en el diagrama | Justificación técnica: qué debe defender |
-|---|---|---|
-| Aguirre Halanoca Deyvi Gianpool | E1 fibra de Juliaca · E2 Starlink · E6 router de Juliaca · E8 switch de la planta · E11 troncal sin una VLAN | Dos sedes con Starlink y 4G, porque no hay fibra en el valle · un switch por sede, con RSTP sin raíz porque no hay bucle · 2 AP en Juliaca por cobertura |
-| Cartagena Quispe Jefferson Omar | E3 VPN caída con Internet · E4 NAT sobre el túnel · E5 Juliaca inicia la VPN · E10 PC en otra VLAN · E12 productor intenta entrar | IPsec IKEv2 con ESP y no AH · AES-256-GCM, SHA-384 y DH 20 · sin MPLS ni OSPF · una VLAN por área, con máscara justa |
-| Churata Callata Younel Alvaro | E7 sin direcciones en cosecha · E9 dos tomas con un cable · E13 corte de luz · E14 comercial administra un switch · E15 sin DNS | DHCP solo en los equipos que consumen · sin DNS propio · UPS de 1 000 VA que no respalda el NVR · SNMPv3 y Syslog, sin telemetría · servidor propio y no nube |
+**Troubleshooting: es para los tres.** El docente pregunta a cada uno, así que **los tres estudian los 15 escenarios (E1 a E15)** de la página 3 del diagrama, no solo quien expone esa diapositiva. Para cada uno se usan los cinco pasos y la plantilla de la sección 3.
+
+**Dominio y justificación:** los tres deben poder responder cualquier pregunta del guion. Además, cada uno profundiza en las decisiones de su parte:
+
+| Integrante | Justificación técnica: qué defiende a fondo |
+|---|---|
+| Aguirre Halanoca Deyvi Gianpool | Dos sedes con Starlink y 4G, porque no hay fibra en el valle · un switch por sede, con RSTP sin raíz porque no hay bucle · 2 AP en Juliaca por cobertura |
+| Cartagena Quispe Jefferson Omar | IPsec IKEv2 con ESP y no AH · AES-256-GCM, SHA-384 y DH 20 · sin MPLS ni OSPF · una VLAN por área, con máscara justa |
+| Churata Callata Younel Alvaro | DHCP solo en los equipos que consumen · sin DNS propio · UPS de 1 000 VA que no respalda el NVR · SNMPv3 y Syslog, sin telemetría · servidor propio y no nube |
 
 ---
 
@@ -178,7 +182,7 @@ La nota individual tiene cuatro partes: exposición 2, dominio conceptual 3, jus
 >
 > Si nos señalan otro punto, usamos la misma secuencia con la tabla de la página 3.
 
-**Pregunta probable:** el docente señala otro punto del diagrama. Usar la plantilla de la sección 3 con el escenario de la tabla de la página 3.
+**Pregunta probable:** el docente señala otro punto del diagrama, a cualquiera de los tres. Usar la plantilla de la sección 3 con el escenario de la tabla de la página 3.
 
 ### 10. Costos y conclusión — Churata, 1 min
 
@@ -278,5 +282,6 @@ La nota individual tiene cuatro partes: exposición 2, dominio conceptual 3, jus
 - [ ] Abrir `Presentacion-CAC-SJO.pptx` y comprobar que se ven el diagrama y las notas del orador. **Cartagena**
 - [ ] Si se hizo la entrevista, actualizar los supuestos confirmados (ver el registro). **Churata**
 - [ ] Subir el `.drawio` y el `.pptx` al aula virtual. **Aguirre** sube; **Cartagena** comprueba que se descargan bien.
-- [ ] Repasar las preguntas nuevas de su parte: **Aguirre**, sonda IP SLA, script EEM del Wi‑Fi y los 2 AP; **Cartagena**, peer dinámico y ESP frente a AH; **Churata**, reserva MAC, UPS en batería y NVR caído.
-- [ ] Ensayo cronometrado: 15 minutos como máximo. **Los tres**, y cada uno señala en el diagrama sus cinco escenarios E.
+- [ ] **Los tres** repasan las preguntas nuevas: sonda IP SLA, script EEM del Wi‑Fi, 2 AP, peer dinámico, reserva MAC, UPS en batería y NVR caído.
+- [ ] Practicar troubleshooting: uno señala un escenario E al azar y otro responde; rotar hasta que **cada uno** domine los 15.
+- [ ] Ensayo cronometrado: 15 minutos como máximo. **Los tres**.
