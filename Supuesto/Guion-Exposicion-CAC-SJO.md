@@ -2,7 +2,7 @@
 title: "Guion de la exposición — CAC San Juan del Oro"
 tags: [universidad, viii-semestre, redes-ii, trabajo-final, supuesto, exposicion]
 created: 2026-12-12
-modified: 2026-12-13
+modified: 2026-12-15
 node_size: 8
 ---
 
@@ -27,6 +27,16 @@ Guion de `Presentacion-CAC-SJO.pptx`: **10 diapositivas en 15 minutos**. Para ca
 | Churata Callata Younel Alvaro | 7 Servicios y energía · 8 Monitoreo · 9 Troubleshooting · 10 Costos | 5 min |
 
 Las diapositivas 1 y 2 suman **3,5 minutos de negocio** antes de hablar de equipos: el docente pide al menos 2.
+
+### Puntos individuales (12 de los 20)
+
+La nota individual tiene cuatro partes: exposición 2, dominio conceptual 3, justificación técnica 3 y **troubleshooting 4**. Para el dominio, los tres deben poder responder cualquier pregunta del guion. Cada uno responde a fondo por su parte:
+
+| Integrante | Troubleshooting: escenarios E que señala en el diagrama | Justificación técnica: qué debe defender |
+|---|---|---|
+| Aguirre Halanoca Deyvi Gianpool | E1 fibra de Juliaca · E2 Starlink · E6 router de Juliaca · E8 switch de la planta · E11 troncal sin una VLAN | Dos sedes con Starlink y 4G, porque no hay fibra en el valle · un switch por sede, con RSTP sin raíz porque no hay bucle · 2 AP en Juliaca por cobertura |
+| Cartagena Quispe Jefferson Omar | E3 VPN caída con Internet · E4 NAT sobre el túnel · E5 Juliaca inicia la VPN · E10 PC en otra VLAN · E12 productor intenta entrar | IPsec IKEv2 con ESP y no AH · AES-256-GCM, SHA-384 y DH 20 · sin MPLS ni OSPF · una VLAN por área, con máscara justa |
+| Churata Callata Younel Alvaro | E7 sin direcciones en cosecha · E9 dos tomas con un cable · E13 corte de luz · E14 comercial administra un switch · E15 sin DNS | DHCP solo en los equipos que consumen · sin DNS propio · UPS de 1 000 VA que no respalda el NVR · SNMPv3 y Syslog, sin telemetría · servidor propio y no nube |
 
 ---
 
@@ -110,9 +120,9 @@ Las diapositivas 1 y 2 suman **3,5 minutos de negocio** antes de hablar de equip
 >
 > *(cinco pasos)* Se levanta así. Uno: la planta envía IKE_SA_INIT al puerto UDP 500 de Juliaca. Dos: detectan el CGNAT y pasan a UDP 4500, NAT-T. Tres: fase 1, se autentican con la clave o el certificado y queda la SA IKE. Cuatro: fase 2, se crea la SA ESP en modo túnel para el tráfico interesante. Cinco: un keepalive mantiene abierto el CGNAT y DPD detecta si se cae.
 >
-> *(abajo)* Se necesita: routers con IKEv2 y NAT-T, los puertos abiertos en Juliaca, los mismos parámetros en las dos puntas —AES-256-GCM, SHA-384 y grupo DH 20— y excluir ese tráfico del NAT.
+> *(abajo)* Se necesita: routers con IKEv2 y NAT-T, los puertos abiertos en Juliaca, los mismos parámetros en las dos puntas —AES-256-GCM, SHA-384 y grupo DH 20— y excluir ese tráfico del NAT. Y Juliaca acepta a la planta como peer dinámico: no conoce su IP, la reconoce por su clave o su certificado.
 
-**Pregunta probable:** "¿Por qué ESP y no AH?" → AH no cifra y no atraviesa NAT; con el CGNAT de Starlink no funcionaría. **Otra:** "¿Por qué no MPLS ni OSPF?" → MPLS cuesta mucho más y no llega al valle. Con dos sedes y un solo camino no hay rutas que calcular: bastan rutas estáticas y una flotante por 4G.
+**Pregunta probable:** "¿Por qué ESP y no AH?" → AH no cifra y no atraviesa NAT; con el CGNAT de Starlink no funcionaría. **Otra:** "¿Cómo sabe Juliaca la IP de la planta?" → No la necesita: la acepta como peer dinámico y la reconoce por su identidad y su clave o certificado. **Otra:** "¿Por qué no MPLS ni OSPF?" → MPLS cuesta mucho más y no llega al valle. Con dos sedes y un solo camino no hay rutas que calcular: bastan rutas estáticas y una flotante por 4G.
 
 ### 6. Seguridad de red — Cartagena, 1,5 min
 
@@ -134,15 +144,15 @@ Las diapositivas 1 y 2 suman **3,5 minutos de negocio** antes de hablar de equip
 
 > Gracias. Ahora los servicios, y solo los que el negocio usa.
 >
-> *(DHCP)* El DHCP está en el router de cada sede: ya es el gateway de cada VLAN, y sigue funcionando si cae la VPN. El criterio: reciben DHCP los que consumen, es decir, PC, laptops y celulares. Lo que otros deben encontrar —el servidor, el grabador, las impresoras y los equipos de red— tiene IP fija, excluida del rango del DHCP, así que nunca cambia. Las visitas tienen un préstamo de una hora, porque en cosecha llegan más celulares que direcciones.
+> *(DHCP)* El DHCP está en el router de cada sede: ya es el gateway de cada VLAN, y sigue funcionando si cae la VPN. El criterio: reciben DHCP los que consumen, es decir, PC, laptops y celulares. Lo que otros deben encontrar —el servidor, el grabador, las impresoras y los equipos de red— tiene IP fija, excluida del rango del DHCP, así que nunca cambia. Para las impresoras también sirve una reserva: una tabla del DHCP que da siempre la misma IP a cada MAC. Las visitas tienen un préstamo de una hora, porque en cosecha llegan más celulares que direcciones.
 >
 > *(cámaras)* ¿Cómo llega la cámara al grabador si hay DHCP? No pasa por él: se conecta al puerto PoE del grabador, que le da una IP fija en su red interna. Desde la red solo se ve el grabador, en la VLAN 60.
 >
 > *(DNS)* No ponemos DNS propio, porque nada interno se usa por nombre. El DHCP entrega el DNS del proveedor y uno público de respaldo.
 >
-> *(UPS)* Y el UPS: uno de 1 000 VA por sede, interactivo y con regulador, de 350 a 600 soles. No respalda todo, solo lo marcado: la conexión y el servidor, unos 180 vatios, durante 20 a 30 minutos. El grabador no, porque con sus cámaras casi duplica la carga. La laptop de acopio tiene su propia batería.
+> *(UPS)* Y el UPS: uno de 1 000 VA por sede, interactivo y con regulador, de 350 a 600 soles. No respalda todo, solo lo marcado: la conexión y el servidor, unos 180 vatios, durante 20 a 30 minutos. El grabador no: con sus cámaras suma unos 55 vatios en la planta, y la conexión duraría unos 8 minutos menos. El video no hace falta para comprar ni pagar, y la laptop de acopio tiene su propia batería.
 
-**Pregunta probable:** "El UPS es caro, ¿vale la pena?" → Un UPS en línea para todo sí lo sería. Este es interactivo y solo cubre unos 180 W: cuesta menos que un día de acopio detenido.
+**Pregunta probable:** "El UPS es caro, ¿vale la pena?" → Sería caro respaldar todo, y más con un UPS en línea; por eso el grabador no va. Solo respaldamos unos 180 W: un UPS interactivo de 1 000 VA da 20 a 30 minutos por S/ 350–600 (S). A cambio, la planta sigue conectada y el servidor se apaga sin dañar los datos.
 
 ### 8. Administración y monitoreo — Churata, 1 min
 
@@ -154,7 +164,7 @@ Las diapositivas 1 y 2 suman **3,5 minutos de negocio** antes de hablar de equip
 >
 > *(alertas)* El monitoreo usa software libre y avisa en cuatro casos: equipo caído, VPN caída, paso al 4G y UPS en batería. Así TI se entera antes de que llamen, sin viajar 8 horas.
 
-**Pregunta probable:** "¿Diferencia entre SNMP y Syslog?" → Con SNMP el servidor **pregunta** el estado cada pocos minutos; con Syslog el equipo **avisa** cuando pasa algo. Son complementarios.
+**Pregunta probable:** "¿Diferencia entre SNMP y Syslog?" → Con SNMP el servidor **pregunta** el estado cada pocos minutos; con Syslog el equipo **avisa** cuando pasa algo. Son complementarios. **Otra:** "¿Cómo saben que el UPS de la planta está en batería?" → En Juliaca el UPS avisa al servidor por USB. En la planta no hay servidor, pero el grabador no va al UPS: si deja de responder y el router sigue, es un corte de luz.
 
 ### 9. Troubleshooting — Churata, 1,5 min
 
@@ -164,7 +174,7 @@ Las diapositivas 1 y 2 suman **3,5 minutos de negocio** antes de hablar de equip
 >
 > *(cinco pasos)* Para cualquiera seguimos cinco pasos: ubicar qué falla y en qué capa; seguir los caminos que pasan por ahí; separar lo que se cae de lo que sigue; detectar; y resolver con lo que el diseño ya prevé.
 >
-> *(círculo E2)* Por ejemplo, E2: se cae Starlink en la planta, capa física. Se interrumpen Internet y la VPN por menos de un minuto, mientras el router pasa solo al 4G por la ruta flotante y la planta vuelve a llamar a Juliaca. El Wi‑Fi de productores se corta para no gastar los datos del 4G. El acopio no se detiene, porque la laptop trabaja sola, y Juliaca sigue normal. Lo detectamos con la alerta de paso al 4G, y se resuelve revisando la antena o llamando al proveedor.
+> *(círculo E2)* Por ejemplo, E2: se cae Starlink en la planta, capa física. Se interrumpen Internet y la VPN por menos de un minuto. El router lo detecta con su sonda, el IP SLA, que hace ping a Internet cada pocos segundos; entonces pasa solo al 4G por la ruta flotante, y la planta vuelve a llamar a Juliaca. El Wi‑Fi de productores se corta para no gastar los datos del 4G. El acopio no se detiene, porque la laptop trabaja sola, y Juliaca sigue normal. Lo detectamos con la alerta de paso al 4G, y se resuelve revisando la antena o llamando al proveedor.
 >
 > Si nos señalan otro punto, usamos la misma secuencia con la tabla de la página 3.
 
@@ -225,7 +235,7 @@ Las diapositivas 1 y 2 suman **3,5 minutos de negocio** antes de hablar de equip
 2. **Direcciones** *(tablas de VLAN)*
    > "La regla es 10.SEDE.VLAN.x. Cada VLAN tiene la máscara justa, su rango de DHCP desde el .6 y su porcentaje de uso. La 40, la 60 y la 99 no tienen DHCP: todo ahí es fijo."
 3. **Rutas y políticas** *(tabla de rutas y matriz)*
-   > "Cada router tiene la ruta por defecto principal y la flotante por 4G. El tráfico hacia la otra sede lo captura la crypto ACL y va cifrado. En la matriz, la fila es quién inicia: verde se permite, rojo se bloquea."
+   > "Cada router tiene la ruta por defecto principal y la flotante por 4G; una sonda IP SLA decide cuándo cambiar. El tráfico hacia la otra sede lo captura la crypto ACL y va cifrado. En la matriz, la fila es quién inicia: verde se permite, rojo se bloquea."
 4. **VPN, DHCP y UPS** *(recuadros de color)*
    > "En el recuadro rojo están los tres casos que justifican la VPN, lo que se necesita y los cinco pasos para levantarla. El azul explica el criterio del DHCP, y el naranja, qué respalda el UPS y cómo se calculó."
 
@@ -234,11 +244,11 @@ Las diapositivas 1 y 2 suman **3,5 minutos de negocio** antes de hablar de equip
 1. **Método** *(círculos rojos)*
    > "Cada círculo rojo es un punto de falla, puesto en el sitio exacto. Para todos usamos los mismos cinco pasos: ubicar, seguir los caminos, separar lo que se cae de lo que sigue, detectar y resolver."
 2. **E2, completo** *(círculo E2)*
-   > "Falla Starlink, en San Juan del Oro, capa física. Se interrumpen Internet y la VPN por menos de un minuto, mientras el router pasa al 4G y la planta vuelve a llamar. Sigue el acopio, porque la laptop trabaja sola, y sigue Juliaca. Lo detectamos con la alerta de paso al 4G."
+   > "Falla Starlink, en San Juan del Oro, capa física. Se interrumpen Internet y la VPN por menos de un minuto: la sonda IP SLA deja de responder, el router pasa al 4G y la planta vuelve a llamar. Sigue el acopio, porque la laptop trabaja sola, y sigue Juliaca. Lo detectamos con la alerta de paso al 4G."
 3. **E1, el límite conocido** *(círculo E1)*
    > "Si se corta la fibra de Juliaca, Juliaca sale por 4G, pero el 4G también está detrás de CGNAT: ninguna sede puede recibir la VPN. Es un riesgo aceptado, porque el acopio sigue y sincroniza cuando vuelve la fibra."
 4. **E13, el corte de luz** *(círculo E13)*
-   > "Si se va la luz en la planta, el UPS mantiene la conexión de 20 a 30 minutos. Después se cae, pero el acopio sigue en la laptop con su batería."
+   > "Si se va la luz en la planta, el video se corta al instante, porque el grabador no va al UPS. Justamente así lo detectamos: el grabador deja de responder y el router sigue. El UPS mantiene la conexión de 20 a 30 minutos; después se cae, pero el acopio sigue en la laptop con su batería."
 
 **Si el docente señala otro punto**, usar esta plantilla:
 
@@ -253,14 +263,20 @@ Las diapositivas 1 y 2 suman **3,5 minutos de negocio** antes de hablar de equip
 | "¿Para qué un DNS?" | "No ponemos uno propio: nada interno se usa por nombre. El DHCP entrega el DNS del proveedor y uno público de respaldo." |
 | "¿Dónde está el bucle para la raíz de spanning tree?" | "No hay: un switch por sede. Por eso no configuramos raíz; solo BPDU Guard contra un cable mal conectado." |
 | "¿Qué respalda el UPS?" | "Solo lo marcado: conexión y servidor, unos 180 W. El grabador no." |
+| "Si el cable a la antena sigue conectado, ¿cómo sabe el router que se cayó Starlink?" | "Por la sonda IP SLA: cada pocos segundos hace ping a una IP de Internet. Si no responde, el router quita la ruta principal y entra la flotante del 4G." |
+| "¿Por qué IP fija y no reserva por MAC?" | "Las dos evitan que cambie la dirección. La reserva sirve para las impresoras; al servidor, al grabador y a los equipos de red les ponemos la IP en el propio equipo para que no dependan del DHCP." |
+| "¿Por qué dos AP en Juliaca si el Wi‑Fi es solo para visitas?" | "Por cobertura: la recepción y la sala de reuniones son ambientes separados (S)." |
+| "¿Cómo cortan el Wi‑Fi de productores cuando la planta pasa al 4G?" | "Con la misma sonda IP SLA: un script del router (EEM) apaga la subinterfaz de la VLAN 50 mientras se usa el 4G y la enciende al volver Starlink. Una ACL de salida en el 4G no serviría, porque el NAT se aplica antes." |
+| "¿Cómo detectan que el grabador se cayó?" | "El servidor lo consulta por SNMP: en la matriz, Servidor → NVR está permitido, también el de la planta por la VPN." |
 | "Si las cámaras no pueden ir a Administración, ¿cómo responde el grabador?" | "El firewall recuerda las conexiones. La matriz dice quién puede iniciar; las respuestas vuelven solas." |
 
 ---
 
 ## 4. Antes de entregar (miércoles 16, sin esperar a las 23:50)
 
-- [ ] Abrir `Topologia-CAC-SJO-Iconos.drawio` en draw.io y revisar las tres páginas.
-- [ ] Abrir `Presentacion-CAC-SJO.pptx` y comprobar que se ven el diagrama y las notas del orador.
-- [ ] Si se hizo la entrevista, actualizar los supuestos confirmados (ver el registro).
-- [ ] Subir el `.drawio` y el `.pptx` al aula virtual; otro integrante comprueba que se descargan bien.
-- [ ] Ensayo cronometrado: 15 minutos como máximo.
+- [ ] Abrir `Topologia-CAC-SJO-Iconos.drawio` en draw.io y revisar las tres páginas. **Aguirre**
+- [ ] Abrir `Presentacion-CAC-SJO.pptx` y comprobar que se ven el diagrama y las notas del orador. **Cartagena**
+- [ ] Si se hizo la entrevista, actualizar los supuestos confirmados (ver el registro). **Churata**
+- [ ] Subir el `.drawio` y el `.pptx` al aula virtual. **Aguirre** sube; **Cartagena** comprueba que se descargan bien.
+- [ ] Repasar las preguntas nuevas de su parte: **Aguirre**, sonda IP SLA, script EEM del Wi‑Fi y los 2 AP; **Cartagena**, peer dinámico y ESP frente a AH; **Churata**, reserva MAC, UPS en batería y NVR caído.
+- [ ] Ensayo cronometrado: 15 minutos como máximo. **Los tres**, y cada uno señala en el diagrama sus cinco escenarios E.

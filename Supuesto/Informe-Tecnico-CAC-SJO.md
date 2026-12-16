@@ -2,7 +2,7 @@
 title: "Informe técnico — Red de dos sedes para la CAC San Juan del Oro"
 tags: [universidad, viii-semestre, redes-ii, trabajo-final, supuesto, informe]
 created: 2026-12-12
-modified: 2026-12-13
+modified: 2026-12-15
 node_size: 8
 ---
 
@@ -31,7 +31,7 @@ La regla del diseño es que **cada equipo responde a una función del negocio, y
 - **Un 4G de respaldo** en cada sede y un **UPS de 1 000 VA** que respalda solo la conexión y el servidor.
 - **Una sola persona de TI** administra todo desde Juliaca con SSH v2, SNMPv3 y Syslog.
 
-La inversión es de **S/ 15 000 a 36 500** y el Internet de las dos sedes cuesta **S/ 500 a 1 200 al mes** (S). La inversión máxima es el 0,6 % de un año de ventas.
+La inversión es de **S/ 15 250 a 36 500** y el Internet de las dos sedes cuesta **S/ 500 a 1 200 al mes** (S). La inversión máxima es el 0,6 % de un año de ventas.
 
 ---
 
@@ -98,7 +98,7 @@ La inversión es de **S/ 15 000 a 36 500** y el Internet de las dos sedes cuesta
 | Router con firewall que también hace el inter-VLAN | Switch de capa 3 y firewall dedicado | Con este tráfico basta, y todo el paso entre VLAN pasa por el firewall |
 | Starlink en el valle | Fibra o radioenlace | No hay fibra; el radioenlace exige línea de vista sobre unos 175 km en línea recta |
 | 4G como respaldo | Segundo proveedor fijo | No existe en el valle; el 4G es barato y solo se usa en emergencias |
-| Servidor propio en Juliaca | Sistema en la nube | La planta depende de Starlink, y los datos de los socios quedan en la cooperativa. Si ya usan un sistema en la nube, el servidor se reduce a archivos y monitoreo |
+| Servidor propio en Juliaca | Sistema en la nube | Se paga una vez y no por usuario al mes; los datos de los socios quedan en la cooperativa; y el mismo equipo hace el monitoreo y recibe el Syslog, que se necesitan igual. Si ya usan un sistema en la nube, el servidor se reduce a archivos y monitoreo |
 | SNMPv3 y Syslog | Telemetría | Para unos 12 equipos de red no se justifica |
 
 ---
@@ -115,6 +115,8 @@ Cada sede tiene **tres niveles**: router con firewall, switch y equipos finales.
 | San Juan del Oro | SJO-RT-01, SJO-SW-01 (24 puertos), SJO-AP-01 y 02, SJO-SAT-01, SJO-LTE-01, SJO-NVR-01 (8 PoE), UPS | 6 PCs de administración, 3 laptops de acopio con balanza y medidor de humedad por USB, 4 técnicos, 2 impresoras y una de tickets, 8 cámaras, hasta 40 productores |
 
 **Puertos de Juliaca:** 31 PCs + 3 impresoras + 2 AP + servidor + NVR + enlace al router = **39** de 48. Los 9 libres quedan apagados.
+
+**Dos AP en Juliaca** aunque el Wi‑Fi sea solo para visitas: la recepción y la sala de reuniones son ambientes separados (S), y un solo AP no los cubre bien a través de los muros.
 
 **Nombres:** `SEDE-TIPO-NN`. `JUL` Juliaca, `SJO` San Juan del Oro; `RT` router, `SW` switch, `AP` Wi‑Fi, `LTE` router 4G, `SAT` antena satelital, `SRV` servidor, `NVR` grabador.
 
@@ -157,7 +159,7 @@ La VLAN 30 de la planta es /27 porque en cosecha se suman laptops y técnicos.
 | Equipo o red | Dirección | Para qué |
 |---|---|---|
 | JUL-RT-01 y SJO-RT-01 | `.1` de cada VLAN | Gateway; DHCP de las VLAN de usuarios |
-| WAN Juliaca | 203.0.113.10/29 (ejemplo, RFC 5737) | IP pública fija: recibe la VPN |
+| WAN Juliaca | 203.0.113.10/30 (ejemplo, RFC 5737) | IP pública fija: recibe la VPN. Una sola dirección: /30 con el gateway del proveedor |
 | WAN San Juan del Oro | 100.64.x.x (RFC 6598) | Starlink, detrás de CGNAT |
 | Enlace con el router 4G | 192.168.8.0/24 en Juliaca · 192.168.9.0/24 en San Juan del Oro | Router 4G .1, router de la sede .2 |
 | Switch, AP-01 y AP-02 | 10.1.99.2–.4 · 10.2.99.2–.4 | Gestión |
@@ -177,7 +179,7 @@ La VLAN 30 de la planta es /27 porque en cosecha se suman laptops y técnicos.
 ## 6. Conmutación y enrutamiento
 
 - **Troncal 802.1Q** entre el router y el switch de cada sede. El router tiene una subinterfaz por VLAN, que es su gateway.
-- **Un switch por sede**, sin enlaces redundantes entre switches. Por eso **no se configura la raíz de spanning tree**: no hay ningún bucle que cortar. RSTP (802.1w) queda activo como viene de fábrica, solo como protección.
+- **Un switch por sede**, sin enlaces redundantes entre switches. Por eso **no se configura la raíz de spanning tree**: no hay ningún bucle que cortar. RSTP (802.1w) queda activo, sin raíz ni prioridades configuradas, solo como protección.
 - **PortFast y BPDU Guard** en los puertos de acceso. Si alguien une dos tomas de pared con un cable, el switch recibe su propio BPDU por ese puerto y lo apaga (E9).
 - **PoE (802.3at)** del switch solo para los AP. Las cámaras toman PoE del NVR.
 - **Puertos libres apagados**, para que nadie conecte un equipo sin autorización.
@@ -193,7 +195,7 @@ La VLAN 30 de la planta es /27 porque en cosecha se suman laptops y técnicos.
 
 El tráfico hacia la otra sede (10.1.0.0/16 ↔ 10.2.0.0/16) sale por la ruta por defecto, y antes de salir lo captura la **crypto ACL** de la VPN, que lo cifra (§8). Por eso no necesita una ruta propia.
 
-La ruta **flotante** solo se usa si desaparece la principal. El router comprueba periódicamente que el proveedor responde, para detectar la falla aunque el cable siga conectado.
+La ruta **flotante** solo se usa si desaparece la principal. Pero si se corta la fibra o falla el satélite, el cable hacia la ONT o la antena sigue conectado y la ruta principal no desaparece sola. Por eso cada router tiene una **sonda (IP SLA)**: cada pocos segundos hace ping a una IP de Internet por el enlace principal, y si deja de responder retira esa ruta y entra la del 4G. Cuando la sonda vuelve a responder, regresa a la principal.
 
 ---
 
@@ -207,9 +209,9 @@ La ruta **flotante** solo se usa si desaparece la principal. El router comprueba
 **Cálculo del ancho de banda** (supuestos: 50 % de usuarios a la vez, 1,5 Mbps por usuario, 50 % de margen):
 
 - **Juliaca:** 31 × 50 % × 1,5 = 23 Mbps; + 2 videollamadas (6) + Wi‑Fi de visitas limitado (10) + tráfico con la planta (10) = 49 Mbps; con margen ≈ 75 → **se contratan 100 Mbps**.
-- **San Juan del Oro:** 14 × 50 % × 1,5 = 10,5 Mbps; + Wi‑Fi de productores (5) + 4 cámaras vistas a distancia (2) = 17,5 Mbps; con margen ≈ 26 Mbps. Starlink lo cubre.
+- **San Juan del Oro:** 13 usuarios (6 PCs, 3 laptops y 4 técnicos) × 50 % × 1,5 ≈ 10 Mbps; + Wi‑Fi de productores (5) + 4 cámaras vistas a distancia (2) = 17 Mbps; con margen ≈ 26 Mbps. Starlink lo cubre.
 
-**Cuando la planta está en 4G**, el Wi‑Fi de productores se corta para no gastar los datos del respaldo.
+**Cuando la planta está en 4G**, el Wi‑Fi de productores se corta para no gastar los datos del respaldo. Lo hace la misma sonda IP SLA: cuando Starlink cae, activa un script del router (EEM) que apaga la subinterfaz de la VLAN 50, y al volver Starlink la enciende. Una ACL de salida en el 4G no sirve: el NAT se aplica antes y la ACL ya no ve las direcciones de la VLAN 50.
 
 **Límite conocido (riesgo aceptado):** la IP fija de Juliaca es la única puerta de entrada de la VPN. Si se corta la fibra y Juliaca pasa al 4G, también queda detrás de CGNAT, y la VPN no vuelve hasta que regrese la fibra. Juliaca sigue con Internet y la planta sigue registrando el acopio; los datos se sincronizan después. Contratar una segunda IP fija solo para esta falla sería sobredimensionar.
 
@@ -229,7 +231,7 @@ La planta cumple los tres casos que justifican una VPN:
 | Caso de VPN | En la cooperativa | Flujo |
 |---|---|---|
 | **Servidor interno en la sede principal** | JUL-SRV-01 (10.1.40.2) guarda el sistema de acopio y los archivos, en una red privada no publicada en Internet | Laptop de acopio y caja de SJO → servidor |
-| **Administración remota de infraestructura** | TI administra y vigila los equipos de SJO sin exponer SSH ni SNMP a Internet | PC de TI y servidor → VLAN 99 de SJO; Syslog de SJO → servidor |
+| **Administración remota de infraestructura** | TI administra y vigila los equipos de SJO sin exponer SSH ni SNMP a Internet | PC de TI y servidor → VLAN 99 de SJO; servidor → NVR de SJO; Syslog de SJO → servidor |
 | **Sincronización entre sedes** | Compras del día, parcelas de la EUDR, caja de la planta y revisión del video de una pesada | SJO VLAN 10 y 30 → servidor; Administración de JUL → NVR de SJO |
 
 **Salida local a Internet (split tunnel):** solo el **tráfico interesante** entra al túnel. El Wi‑Fi, la navegación y el correo salen por el proveedor de cada sede. Son pocos megabytes al día por la VPN.
@@ -238,14 +240,15 @@ La planta cumple los tres casos que justifican una VPN:
 
 1. **Dos routers-firewall con IPsec IKEv2 y NAT-T.** Se verifica al elegir el modelo; en Cisco, por ejemplo, exige una licencia de seguridad.
 2. **Una punta alcanzable desde Internet:** la IP pública fija de Juliaca, con UDP 500 y 4500 abiertos hacia su router.
-3. **Crypto ACL (tráfico interesante):** 10.1.0.0/16 ↔ 10.2.0.0/16. Lo que no coincide sale sin cifrar a Internet.
-4. **Ese tráfico excluido del NAT.** Si el router lo traduce antes de cifrarlo, ya no coincide con la crypto ACL (E4).
-5. **Los mismos parámetros en las dos puntas**, con la recomendación del NIST (SP 800-77 Rev. 1):
+3. **Juliaca acepta a la planta como peer dinámico.** No conoce la IP de la planta, porque cambia y está detrás de CGNAT. La reconoce por su identidad IKE y por la PSK o el certificado.
+4. **Crypto ACL (tráfico interesante):** 10.1.0.0/16 ↔ 10.2.0.0/16. Lo que no coincide sale sin cifrar a Internet.
+5. **Ese tráfico excluido del NAT.** Si el router lo traduce antes de cifrarlo, ya no coincide con la crypto ACL (E4).
+6. **Los mismos parámetros en las dos puntas**, con la recomendación del NIST (SP 800-77 Rev. 1):
    - Autenticación mutua con clave compartida (PSK) larga o con certificado X.509.
-   - Cifrado AES-256-GCM e integridad SHA-384.
+   - Cifrado AES-256-GCM, que también comprueba la integridad de cada paquete, y SHA-384 en IKE para derivar las claves.
    - Diffie-Hellman grupo 20 (ECDH P-384).
    - El mismo *lifetime* de las SA.
-6. **ACL del firewall** que solo dejan pasar los flujos de 8.1.
+7. **ACL del firewall** que solo dejan pasar los flujos de 8.1.
 
 ### 8.3 Cómo se levanta
 
@@ -286,7 +289,7 @@ La planta cumple los tres casos que justifican una VPN:
 | Admin 10 | — | No | No | Sí | Ver video | No | Servidor y NVR | Sí |
 | Comercial 20 | No | — | No | Sí | No | No | No | Sí |
 | Café 30 | No | No | — | Sí | No | No | Solo servidor | Sí |
-| Servidor 40 | No | No | No | — | No | SNMP (UDP 161) | Monitoreo | Copia externa |
+| Servidor 40 | No | No | No | — | SNMP | SNMP (UDP 161) | Monitoreo | Alertas y actualizaciones |
 | Visitas 50 | No | No | No | No | No | No | No | Solo esto |
 | CCTV 60 (NVR) | No | No | No | No | — | No | No | No |
 | Gestión 99 | No | No | No | Syslog | No | — | Syslog | No |
@@ -317,7 +320,8 @@ La planta cumple los tres casos que justifican una VPN:
 
 - **Dónde:** en el router de cada sede. El router ya es el gateway de cada VLAN, así que recibe directamente la petición del equipo y no necesita un relé. Además sigue funcionando si se cae la VPN.
 - **Con DHCP:** solo los equipos que consumen servicios: PC, laptops y celulares (VLAN 10, 20, 30 y 50).
-- **Con IP fija, excluida del rango del DHCP:** todo lo que otros deben encontrar: router, switch, AP, servidor, NVR e impresoras. Se configura a mano en el equipo; las impresoras también pueden ir por reserva (MAC → IP). Así nunca cambian de dirección. Las VLAN 40, 60 y 99 no tienen DHCP.
+- **Con IP fija, excluida del rango del DHCP:** todo lo que otros deben encontrar: router, switch, AP, servidor, NVR e impresoras. Se configura a mano en el equipo. Así nunca cambian de dirección. Las VLAN 40, 60 y 99 no tienen DHCP.
+- **La otra forma válida es la reserva:** una tabla en el DHCP que da siempre la misma IP a una MAC. Sirve para las impresoras. Para el servidor, el NVR y los equipos de red se prefiere la IP configurada en el propio equipo, que no depende de que el DHCP responda.
 - **Las cámaras y el grabador:** cada cámara se conecta a un puerto PoE del NVR, que le da una dirección fija de su propia red interna. No pasan por el router ni por el DHCP de la cooperativa; desde la red solo se ve el NVR (`10.2.60.2`).
 - **Visitas:** préstamo de **1 hora**. En cosecha llegan más celulares al día que las 57 direcciones del rango; con un préstamo de un día se agotarían (E7).
 
@@ -345,7 +349,7 @@ La planta cumple los tres casos que justifican una VPN:
 |---|---|---|---|
 | 1. Conexión | Starlink, router, switch (que alimenta los AP), router 4G | ONT, router, switch (que alimenta los AP), router 4G | Sí |
 | 2. Datos | — | Servidor | Sí, y se apaga solo por USB |
-| 3. Video | NVR y 8 cámaras | NVR y 4 cámaras | **No**: casi duplica la carga y el costo |
+| 3. Video | NVR y 8 cámaras (≈ 55 W) | NVR y 4 cámaras (≈ 30 W) | **No**: en la planta sumaría un 40 % de carga y la conexión duraría unos 8 minutos menos, o habría que comprar un UPS mayor. El video no se necesita para comprar ni pagar |
 | 4. PC de escritorio | No | No | No |
 
 La laptop de acopio tiene batería propia: el acopio no depende del UPS.
@@ -371,8 +375,9 @@ Un corte de horas no se cubre: el acopio sigue en la laptop y sincroniza cuando 
 | Software | Zabbix o LibreNMS en JUL-SRV-01 | Software libre, sin licencia |
 | SNMPv3 (RFC 3414) | El servidor consulta cada pocos minutos el estado de cada equipo | v1 y v2c envían la clave sin cifrar |
 | Syslog (RFC 5424) | Todos los equipos envían sus eventos al servidor | Saber qué pasó y cuándo |
-| Alertas | Equipo caído, VPN caída, paso al 4G, UPS en batería | Enterarse antes de que llamen los usuarios |
-| Copias | Disco espejo en el servidor y una copia semanal fuera de la oficina | Contabilidad, padrón y parcelas no se pueden perder |
+| Alertas | Equipo caído, VPN caída, paso al 4G, UPS en batería | Enterarse antes de que llamen los usuarios. El servidor las envía por correo, así que sale a Internet |
+| Corte de luz | En Juliaca el UPS avisa al servidor por USB. En la planta no hay servidor: el NVR, que no va al UPS, deja de responder mientras el router sigue | Se detecta sin comprar una tarjeta de red para el UPS |
+| Copias | Disco espejo en el servidor y una copia semanal en un disco externo que se guarda fuera de la oficina | Contabilidad, padrón y parcelas no se pueden perder |
 | Telemetría | **Evaluada y descartada** | Para unos 12 equipos de red, SNMP y Syslog bastan |
 
 ---
@@ -387,8 +392,8 @@ Un corte de horas no se cubre: el acopio sigue en la laptop y sincroniza cuando 
 
 | # | Qué falla | Qué se interrumpe | Qué sigue funcionando | Qué lo cubre |
 |---|---|---|---|---|
-| E1 | Se corta la fibra de Juliaca | La VPN, hasta que vuelva la fibra | Internet de Juliaca por 4G; el acopio, sin conexión | Ruta flotante; programa de acopio local |
-| E2 | Se cae Starlink | Menos de un minuto de Internet y VPN; el Wi‑Fi de productores | El acopio y Juliaca | Ruta flotante; la VPN se reabre por 4G (NAT-T) |
+| E1 | Se corta la fibra de Juliaca | La VPN, hasta que vuelva la fibra | Internet de Juliaca por 4G; el acopio, sin conexión | Ruta flotante con IP SLA; acopio local |
+| E2 | Se cae Starlink | Menos de un minuto de Internet y VPN; el Wi‑Fi de productores | El acopio y Juliaca | Flotante con IP SLA; la VPN vuelve por 4G (NAT-T) |
 | E3 | Se cae la VPN, con Internet | Comunicación entre sedes | Internet y red de cada sede | SJO vuelve a llamar sola (DPD) |
 | E4 | El NAT traduce el tráfico hacia la otra sede | Comunicación entre sedes: la VPN sube, pero no pasa nada | Internet | Tráfico interesante excluido del NAT |
 | E5 | Juliaca intenta iniciar la VPN | La VPN nunca sube | Todo lo demás | La inicia SJO (CGNAT) |
@@ -396,10 +401,10 @@ Un corte de horas no se cubre: el acopio sigue en la laptop y sincroniza cuando 
 | E7 | Se agotan las direcciones del Wi‑Fi en cosecha | Los celulares nuevos no se conectan | Todo lo demás | /26 con préstamo de 1 h |
 | E8 | Avería de SJO-SW-01 | Wi‑Fi, VPN y video en vivo de la planta | El acopio en la laptop; Juliaca | Configuración respaldada; reemplazo |
 | E9 | Alguien une dos tomas de pared con un cable | Solo ese puerto | Todo lo demás | BPDU Guard |
-| E10 | PC en el puerto de otra área | Esa PC queda en otra VLAN | Todo lo demás | Puertos documentados; la IP lo delata (10.1.20.x en una PC de Administración) |
+| E10 | PC en el puerto de otra área | Esa PC queda en otra VLAN | Todo lo demás | Puertos documentados; la IP lo delata (10.1.20.x en Admin.) |
 | E11 | El troncal no lleva una VLAN | Esa VLAN completa | Las demás VLAN | Lista de VLAN permitidas |
 | E12 | Un productor intenta entrar | Nada (se bloquea) | Su Internet | VLAN 50 solo a Internet; clientes aislados |
-| E13 | Corte de luz largo en la planta | Conexión y video cuando se agota la batería | El acopio en la laptop | UPS por prioridad; sincroniza al volver |
+| E13 | Corte de luz largo en la planta | Video (sin UPS); luego la conexión | El acopio en la laptop | UPS por prioridad; sincroniza al volver |
 | E14 | Comercial intenta administrar un switch | Nada (se bloquea) | Todo | VLAN 99 y SSH desde la PC de TI |
 | E15 | Hay conexión pero no abren páginas | La navegación por nombre | La conexión por IP, el acopio y la VPN | El DHCP entrega un DNS de respaldo |
 

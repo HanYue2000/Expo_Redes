@@ -2,7 +2,7 @@
 title: "Registro de supuestos — CAC San Juan del Oro"
 tags: [universidad, viii-semestre, redes-ii, trabajo-final, supuesto]
 created: 2026-12-12
-modified: 2026-12-13
+modified: 2026-12-15
 node_size: 8
 ---
 
@@ -48,7 +48,8 @@ La rúbrica acepta supuestos **si se dicen**: en el diagrama y las diapositivas 
 | S16 | La **balanza y el medidor de humedad van por USB** a la laptop de acopio | Equipos de acopio típicos; así el pesaje no depende de la red | P6 | **Tienen Ethernet:** van a la VLAN 30 con IP fija (.2–.5), fuera del DHCP |
 | S17 | La laptop **sincroniza cada pocos minutos** con el servidor de Juliaca | Lo que permite un programa local con base de datos | P6 | **Solo al final del día:** la VPN se usa menos; el diseño no cambia |
 | S18 | Los **técnicos de campo** registran las parcelas con el celular (GPS) | La exigencia europea (EUDR) de demostrar el origen de cada lote | Pregunta adicional: ¿quién registra las parcelas para Europa? | **Lo hace otra empresa o un certificador:** se quita el SSID `CAC-Campo` |
-| S19 | **Consumos de los equipos** del UPS: ≈ 140 W en la planta y ≈ 180 W en Juliaca | Consumos típicos de cada tipo de equipo | Ficha técnica de cada equipo | **Más carga:** se recalcula con la misma fórmula (W × 1,25 ÷ 0,6); 1 000 VA cubre hasta unos 480 W |
+| S19 | **Consumos de los equipos** del UPS: ≈ 140 W en la planta y ≈ 180 W en Juliaca. El NVR con sus cámaras, que queda fuera, ≈ 55 W en la planta y ≈ 30 W en Juliaca | Consumos típicos de cada tipo de equipo | Ficha técnica de cada equipo | **Más carga:** se recalcula con la misma fórmula (W × 1,25 ÷ 0,6); 1 000 VA cubre hasta unos 480 W |
+| S20 | **Dos AP en Juliaca**: la recepción y la sala de reuniones son ambientes separados | Distribución típica de una oficina; un AP no cubre bien a través de los muros | Visita o plano de la oficina | **Un solo ambiente:** basta un AP; se ahorran ese equipo y un puerto del switch |
 
 ---
 
