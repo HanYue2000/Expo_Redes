@@ -10,7 +10,7 @@ node_size: 8
 
 **Relacionadas:** [[Informe-Tecnico-CAC-SJO|Informe técnico]] · [[Guion-Exposicion-CAC-SJO|Guion de la exposición]]
 
-El trabajo de esta carpeta está **terminado con supuestos**: datos razonables que aún no confirmó la cooperativa. Esta nota los reúne en un solo lugar. Para cada uno indica **qué valor se usó**, **en qué se basa**, **qué pregunta de la ficha de entrevista lo confirma** (P1–P16, T1–T8) y **qué cambia si la respuesta es distinta**. Está al día con la **versión 2** del diseño: cada equipo responde a una función del negocio.
+El trabajo de esta carpeta está **terminado con supuestos**: datos razonables que aún no confirmó la cooperativa. Esta nota los reúne en un solo lugar. Para cada uno indica **qué valor se usó**, **en qué se basa**, **qué pregunta de la ficha de entrevista lo confirma** (P1–P16, T1–T8, en `Ficha-Entrevista-SJO.pdf` de esta carpeta) y **qué cambia si la respuesta es distinta**. Está al día con la **versión 3** del diseño: cada equipo responde a una función del negocio.
 
 La rúbrica acepta supuestos **si se dicen**: en el diagrama y las diapositivas llevan la marca **(S)**.
 

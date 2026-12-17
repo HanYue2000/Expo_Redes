@@ -8,7 +8,7 @@ node_size: 8
 
 # Técnica de estudio de protocolos
 
-**Relacionadas:** [[TF-04-Teoria-Unidad3|Teoría de la Unidad III]] · [[TF-05-Troubleshooting-Diagrama|Troubleshooting]]
+**Relacionadas:** [[Vocabulario-Protocolos|Vocabulario de protocolos]]
 
 Los libros dan la idea, pero un protocolo se entiende cuando se **ven sus paquetes** y se **rompe a propósito**. Esta nota reúne las herramientas para lograrlo sin perder tiempo armando topologías a mano en Packet Tracer.
 

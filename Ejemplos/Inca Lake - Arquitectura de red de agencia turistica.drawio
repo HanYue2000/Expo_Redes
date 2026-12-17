@@ -1,0 +1,417 @@
+<mxfile host="app.diagrams.net" pages="2">
+  <diagram id="incalake" name="Arquitectura Inca Lake">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="2480" pageHeight="1500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c1" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;fontSize=13;" value="&lt;b style=&quot;font-size:22px&quot;&gt;Inca Lake Travel Agency (Lago del Cielo S.A.C.) — Arquitectura de red multisede&lt;/b&gt;&lt;br&gt;Universidad Nacional de Juliaca&amp;nbsp; Integrantes: Huaracallo Sucari Jhon Alex (2023107007) · Miramira Miramira Edward Maxwell (2023107001) · Mamani Huallpa Clever Nandor (2023107030)" vertex="1">
+          <mxGeometry height="60" width="2200" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=10;fontSize=14;arcSize=2;dashed=1;fillColor=#f5f9ff;strokeColor=#1f6fd1;" value="&lt;b&gt;SEDE PUNO (real)&lt;/b&gt; · 192.168.10.0/24" vertex="1">
+          <mxGeometry height="760" width="1040" x="40" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=10;fontSize=14;arcSize=2;dashed=1;fillColor=#f7fff5;strokeColor=#2e9e44;" value="&lt;b&gt;SEDE JULIACA (proyectada)&lt;/b&gt; · 192.168.20.0/24" vertex="1">
+          <mxGeometry height="760" width="1040" x="1400" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="1" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#f2f2f2;strokeColor=#666666;fontSize=16;" value="&lt;b&gt;INTERNET&lt;/b&gt;" vertex="1">
+          <mxGeometry height="150" width="300" x="1090" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="1" style="html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=11;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.laptop;fillColor=#036897;strokeColor=#ffffff;" value="Técnico externo&lt;br&gt;(administra a distancia)" vertex="1">
+          <mxGeometry height="45" width="60" x="1700" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="1" style="html=1;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;fontSize=11;outlineConnect=0;shape=mxgraph.cisco.modems_and_phones.cable_modem;fillColor=#036897;strokeColor=#ffffff;" value="ONT PUN&lt;br&gt;Fibra GPON&lt;br&gt;(modo bridge)" vertex="1">
+          <mxGeometry height="45" width="70" x="620" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="1" style="html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=11;outlineConnect=0;shape=mxgraph.cisco.routers.router;fillColor=#036897;strokeColor=#ffffff;" value="&lt;b&gt;PUN-R1_RouterBorde&lt;/b&gt;" vertex="1">
+          <mxGeometry height="50" width="70" x="620" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="1" style="html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=11;outlineConnect=0;shape=mxgraph.cisco.switches.workgroup_switch;fillColor=#036897;strokeColor=#ffffff;" value="&lt;b&gt;PUN-SW1_SwitchAcceso&lt;/b&gt;" vertex="1">
+          <mxGeometry height="40" width="120" x="595" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="1" style="html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=11;outlineConnect=0;shape=mxgraph.cisco.wireless.access_point;fillColor=#036897;strokeColor=#ffffff;" value="&lt;b&gt;PUN-AP1&lt;/b&gt;" vertex="1">
+          <mxGeometry height="50" width="60" x="120" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;fontSize=12;" value="&lt;b&gt;PUN-R1&lt;/b&gt; · MikroTik hEX S&lt;br&gt;Router + firewall · DHCP · DNS · NAT&lt;br&gt;The Dude: SNMPv3 · Syslog" vertex="1">
+          <mxGeometry height="60" width="300" x="70" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;fontSize=12;" value="&lt;b&gt;PUN-SW1&lt;/b&gt; · TL-SG2210P&lt;br&gt;802.1Q · RSTP · port-security" vertex="1">
+          <mxGeometry height="45" width="300" x="70" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;fontSize=12;" value="&lt;b&gt;PUN-AP1&lt;/b&gt; · EAP225&lt;br&gt;&lt;font color=&#39;#1f6fd1&#39;&gt;Oficina V10&lt;/font&gt; · &lt;font color=&#39;#2e9e44&#39;&gt;Staff V20&lt;/font&gt; · &lt;font color=&#39;#8e44ad&#39;&gt;Clientes V40&lt;/font&gt;" vertex="1">
+          <mxGeometry height="45" width="280" x="190" y="835" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" edge="1" parent="1" source="c6" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#c0392b;fontSize=10;labelBackgroundColor=#ffffff;" target="c7" value="&lt;font color=&#39;#c0392b&#39;&gt;&lt;b&gt;WAN 203.0.113.10/29 (IP fija)&lt;/b&gt;&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" edge="1" parent="1" source="c7" style="endArrow=none;html=1;strokeWidth=3;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" target="c8" value="&lt;font color=&#39;#2e7d32&#39;&gt;&lt;b&gt;802.1Q&lt;/b&gt;&lt;/font&gt; V10·20·30·40·99">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" connectable="0" parent="c14" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1;fontColor=#000000;labelBackgroundColor=#ffffff;" value="P1" vertex="1">
+          <mxGeometry relative="1" x="0.75" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c16" edge="1" parent="1" source="c8" style="endArrow=none;html=1;strokeWidth=3;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" target="c9" value="&lt;font color=&#39;#2e7d32&#39;&gt;&lt;b&gt;802.1Q + PoE&lt;/b&gt;&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" connectable="0" parent="c16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1;fontColor=#000000;labelBackgroundColor=#ffffff;" value="P2" vertex="1">
+          <mxGeometry relative="1" x="-0.85" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c18" connectable="0" parent="c16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1;fontColor=#6b6b6b;labelBackgroundColor=#ffffff;" value=".75" vertex="1">
+          <mxGeometry relative="1" x="0.8" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c19" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;fontSize=11;" value="&lt;font color=&#39;#2e7d32&#39;&gt;&lt;b&gt;GESTIÓN&lt;/b&gt;&lt;br&gt;192.168.10.72/29&lt;/font&gt;" vertex="1">
+          <mxGeometry height="35" width="130" x="720" y="712" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;fontSize=12;" value="&lt;b&gt;&lt;font color=&#39;#6b6b6b&#39;&gt;.74&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="20" width="40" x="720" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;fontSize=12;" value="&lt;b&gt;&lt;font color=&#39;#6b6b6b&#39;&gt;.73&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="20" width="40" x="695" y="505" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" parent="1" style="html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=11;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.pc;fillColor=#036897;strokeColor=#ffffff;" value="PC-PUN-01" vertex="1">
+          <mxGeometry height="45" width="50" x="600" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" edge="1" parent="1" source="c8" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#1f6fd1;fontSize=10;labelBackgroundColor=#ffffff;" target="c22" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" connectable="0" parent="c23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1;fontColor=#1f6fd1;labelBackgroundColor=#ffffff;" value="P3" vertex="1">
+          <mxGeometry relative="1" x="0.75" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c25" parent="1" style="html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=11;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.pc;fillColor=#036897;strokeColor=#ffffff;" value="PC-PUN-02" vertex="1">
+          <mxGeometry height="45" width="50" x="720" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" edge="1" parent="1" source="c8" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#1f6fd1;fontSize=10;labelBackgroundColor=#ffffff;" target="c25" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" connectable="0" parent="c26" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1;fontColor=#1f6fd1;labelBackgroundColor=#ffffff;" value="P4" vertex="1">
+          <mxGeometry relative="1" x="0.75" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c28" parent="1" style="html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=11;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.pc;fillColor=#036897;strokeColor=#ffffff;" value="PC-PUN-03" vertex="1">
+          <mxGeometry height="45" width="50" x="840" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" edge="1" parent="1" source="c8" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#1f6fd1;fontSize=10;labelBackgroundColor=#ffffff;" target="c28" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" connectable="0" parent="c29" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1;fontColor=#1f6fd1;labelBackgroundColor=#ffffff;" value="P5" vertex="1">
+          <mxGeometry relative="1" x="0.75" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c31" parent="1" style="html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=11;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.printer;fillColor=#036897;strokeColor=#ffffff;" value="IMP-PUN-01" vertex="1">
+          <mxGeometry height="45" width="55" x="980" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" edge="1" parent="1" source="c8" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#e07b00;fontSize=10;labelBackgroundColor=#ffffff;" target="c31" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" connectable="0" parent="c32" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1;fontColor=#e07b00;labelBackgroundColor=#ffffff;" value="P6" vertex="1">
+          <mxGeometry relative="1" x="0.6" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c34" connectable="0" parent="c32" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1;fontColor=#e07b00;labelBackgroundColor=#ffffff;" value=".66" vertex="1">
+          <mxGeometry relative="1" x="0.9" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c35" parent="1" style="html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=11;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.laptop;fillColor=#036897;strokeColor=#ffffff;" value="2 laptop(s)" vertex="1">
+          <mxGeometry height="40" width="60" x="50" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" parent="1" style="html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=11;outlineConnect=0;shape=mxgraph.cisco.modems_and_phones.cell_phone;fillColor=#036897;strokeColor=#ffffff;" value="5 celulares" vertex="1">
+          <mxGeometry height="50" width="30" x="180" y="945" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" parent="1" style="html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=11;outlineConnect=0;shape=mxgraph.cisco.modems_and_phones.cell_phone;fillColor=#036897;strokeColor=#ffffff;" value="Clientes" vertex="1">
+          <mxGeometry height="50" width="30" x="310" y="945" as="geometry" />
+        </mxCell>
+        <mxCell id="c38" edge="1" parent="1" source="c9" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#1f6fd1;fontSize=10;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" target="c35" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" edge="1" parent="1" source="c9" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#2e9e44;fontSize=10;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" target="c36" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c40" edge="1" parent="1" source="c9" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#8e44ad;fontSize=10;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" target="c37" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c41" parent="1" style="html=1;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;fontSize=11;outlineConnect=0;shape=mxgraph.cisco.modems_and_phones.cable_modem;fillColor=#036897;strokeColor=#ffffff;" value="ONT JUL&lt;br&gt;Fibra GPON&lt;br&gt;(modo bridge)" vertex="1">
+          <mxGeometry height="45" width="70" x="1520" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="c42" parent="1" style="html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=11;outlineConnect=0;shape=mxgraph.cisco.routers.router;fillColor=#036897;strokeColor=#ffffff;" value="&lt;b&gt;JUL-R1_RouterBorde&lt;/b&gt;" vertex="1">
+          <mxGeometry height="50" width="70" x="1520" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="c43" parent="1" style="html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=11;outlineConnect=0;shape=mxgraph.cisco.switches.workgroup_switch;fillColor=#036897;strokeColor=#ffffff;" value="&lt;b&gt;JUL-SW1_SwitchAcceso&lt;/b&gt;" vertex="1">
+          <mxGeometry height="40" width="120" x="1495" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="c44" parent="1" style="html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=11;outlineConnect=0;shape=mxgraph.cisco.wireless.access_point;fillColor=#036897;strokeColor=#ffffff;" value="&lt;b&gt;JUL-AP1&lt;/b&gt;" vertex="1">
+          <mxGeometry height="50" width="60" x="2040" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="c45" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;fontSize=12;" value="&lt;b&gt;JUL-R1&lt;/b&gt; · MikroTik hEX S&lt;br&gt;Router + firewall · DHCP · DNS · NAT&lt;br&gt;Netwatch vigila a PUN-R1" vertex="1">
+          <mxGeometry height="60" width="300" x="1640" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="c46" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;fontSize=12;" value="&lt;b&gt;JUL-SW1&lt;/b&gt; · TL-SG2210P&lt;br&gt;802.1Q · RSTP · port-security" vertex="1">
+          <mxGeometry height="45" width="300" x="1660" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="c47" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;fontSize=12;" value="&lt;b&gt;JUL-AP1&lt;/b&gt; · EAP225&lt;br&gt;&lt;font color=&#39;#1f6fd1&#39;&gt;Oficina V10&lt;/font&gt; · &lt;font color=&#39;#2e9e44&#39;&gt;Staff V20&lt;/font&gt; · &lt;font color=&#39;#8e44ad&#39;&gt;Clientes V40&lt;/font&gt;" vertex="1">
+          <mxGeometry height="45" width="280" x="2110" y="745" as="geometry" />
+        </mxCell>
+        <mxCell id="c48" edge="1" parent="1" source="c41" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#c0392b;fontSize=10;labelBackgroundColor=#ffffff;" target="c42" value="&lt;font color=&#39;#c0392b&#39;&gt;&lt;b&gt;WAN 100.72.15.20 (CGNAT)&lt;/b&gt;&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c49" edge="1" parent="1" source="c42" style="endArrow=none;html=1;strokeWidth=3;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" target="c43" value="&lt;font color=&#39;#2e7d32&#39;&gt;&lt;b&gt;802.1Q&lt;/b&gt;&lt;/font&gt; V10·20·30·40·99">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c50" connectable="0" parent="c49" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1;fontColor=#000000;labelBackgroundColor=#ffffff;" value="P1" vertex="1">
+          <mxGeometry relative="1" x="0.75" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c51" edge="1" parent="1" source="c43" style="endArrow=none;html=1;strokeWidth=3;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" target="c44" value="&lt;font color=&#39;#2e7d32&#39;&gt;&lt;b&gt;802.1Q + PoE&lt;/b&gt;&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c52" connectable="0" parent="c51" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1;fontColor=#000000;labelBackgroundColor=#ffffff;" value="P2" vertex="1">
+          <mxGeometry relative="1" x="-0.85" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c53" connectable="0" parent="c51" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1;fontColor=#6b6b6b;labelBackgroundColor=#ffffff;" value=".75" vertex="1">
+          <mxGeometry relative="1" x="0.8" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c54" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;fontSize=11;" value="&lt;font color=&#39;#2e7d32&#39;&gt;&lt;b&gt;GESTIÓN&lt;/b&gt;&lt;br&gt;192.168.20.72/29&lt;/font&gt;" vertex="1">
+          <mxGeometry height="35" width="130" x="1620" y="712" as="geometry" />
+        </mxCell>
+        <mxCell id="c55" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;fontSize=12;" value="&lt;b&gt;&lt;font color=&#39;#6b6b6b&#39;&gt;.74&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="20" width="40" x="1620" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="c56" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;fontSize=12;" value="&lt;b&gt;&lt;font color=&#39;#6b6b6b&#39;&gt;.73&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="20" width="40" x="1595" y="505" as="geometry" />
+        </mxCell>
+        <mxCell id="c57" parent="1" style="html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=11;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.pc;fillColor=#036897;strokeColor=#ffffff;" value="PC-JUL-01" vertex="1">
+          <mxGeometry height="45" width="50" x="1450" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="c58" edge="1" parent="1" source="c43" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#1f6fd1;fontSize=10;labelBackgroundColor=#ffffff;" target="c57" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c59" connectable="0" parent="c58" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1;fontColor=#1f6fd1;labelBackgroundColor=#ffffff;" value="P3" vertex="1">
+          <mxGeometry relative="1" x="0.75" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c60" parent="1" style="html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=11;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.printer;fillColor=#036897;strokeColor=#ffffff;" value="IMP-JUL-01" vertex="1">
+          <mxGeometry height="45" width="55" x="1590" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="c61" edge="1" parent="1" source="c43" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#e07b00;fontSize=10;labelBackgroundColor=#ffffff;" target="c60" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c62" connectable="0" parent="c61" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1;fontColor=#e07b00;labelBackgroundColor=#ffffff;" value="P4" vertex="1">
+          <mxGeometry relative="1" x="0.6" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c63" connectable="0" parent="c61" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1;fontColor=#e07b00;labelBackgroundColor=#ffffff;" value=".66" vertex="1">
+          <mxGeometry relative="1" x="0.9" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c64" parent="1" style="html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=11;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.laptop;fillColor=#036897;strokeColor=#ffffff;" value="1 laptop(s)" vertex="1">
+          <mxGeometry height="40" width="60" x="1960" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="c65" parent="1" style="html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=11;outlineConnect=0;shape=mxgraph.cisco.modems_and_phones.cell_phone;fillColor=#036897;strokeColor=#ffffff;" value="2 celulares" vertex="1">
+          <mxGeometry height="50" width="30" x="2100" y="945" as="geometry" />
+        </mxCell>
+        <mxCell id="c66" parent="1" style="html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=11;outlineConnect=0;shape=mxgraph.cisco.modems_and_phones.cell_phone;fillColor=#036897;strokeColor=#ffffff;" value="Clientes" vertex="1">
+          <mxGeometry height="50" width="30" x="2260" y="945" as="geometry" />
+        </mxCell>
+        <mxCell id="c67" edge="1" parent="1" source="c44" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#1f6fd1;fontSize=10;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" target="c64" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c68" edge="1" parent="1" source="c44" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#2e9e44;fontSize=10;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" target="c65" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c69" edge="1" parent="1" source="c44" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#8e44ad;fontSize=10;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" target="c66" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c70" edge="1" parent="1" source="c6" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#c0392b;fontSize=10;labelBackgroundColor=#ffffff;" target="c4" value="Movistar 400 Mbps · IP fija">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="615" y="155" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c71" edge="1" parent="1" source="c41" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#c0392b;fontSize=10;labelBackgroundColor=#ffffff;" target="c4" value="Claro 200 Mbps · CGNAT">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1555" y="155" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c72" edge="1" parent="1" source="c7" style="endArrow=none;html=1;strokeWidth=3;strokeColor=#c0392b;fontSize=10;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;fontStyle=1;fontColor=#c0392b;" target="c42" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c73" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;spacing=6;fillColor=#fdecea;strokeColor=#c0392b;align=center;" value="&lt;b&gt;&lt;font color=&#39;#c0392b&#39;&gt;VPN IPsec IKEv2&lt;/font&gt;&lt;/b&gt;&lt;br&gt;AES-256 · SHA-256 · NAT-T&lt;br&gt;192.168.10.0/24 ↔ 192.168.20.0/24" vertex="1">
+          <mxGeometry height="65" width="300" x="1090" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="c74" edge="1" parent="1" source="c5" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#6b6b6b;fontSize=10;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" target="c7" value="Técnico · WireGuard 10.99.99.0/24">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1730" y="270" />
+              <mxPoint x="705" y="270" />
+              <mxPoint x="705" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c75" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;" value="&lt;b&gt;Direccionamiento VLSM (RFC 1918)&lt;/b&gt; · nativa 999 sin uso&lt;table style=&#39;border-collapse:collapse;font-size:13px;margin-top:4px&#39;&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;VLAN&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Nombre&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Red Puno&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Red Juliaca&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Gateway&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#e1d5e7&#39;&gt;40&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#e1d5e7&#39;&gt;CLIENTES&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#e1d5e7&#39;&gt;192.168.10.0/27&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#e1d5e7&#39;&gt;192.168.20.0/27&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#e1d5e7&#39;&gt;.1&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#dae8fc&#39;&gt;10&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#dae8fc&#39;&gt;OFICINA&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#dae8fc&#39;&gt;192.168.10.32/28&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#dae8fc&#39;&gt;192.168.20.32/28&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#dae8fc&#39;&gt;.33&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d5e8d4&#39;&gt;20&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d5e8d4&#39;&gt;MOVILES&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d5e8d4&#39;&gt;192.168.10.48/28&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d5e8d4&#39;&gt;192.168.20.48/28&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d5e8d4&#39;&gt;.49&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffe6cc&#39;&gt;30&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffe6cc&#39;&gt;IMPRESION&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffe6cc&#39;&gt;192.168.10.64/29&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffe6cc&#39;&gt;192.168.20.64/29&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffe6cc&#39;&gt;.65&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eeeeee&#39;&gt;99&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eeeeee&#39;&gt;GESTION&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eeeeee&#39;&gt;192.168.10.72/29&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eeeeee&#39;&gt;192.168.20.72/29&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eeeeee&#39;&gt;.73&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="200" width="1040" x="40" y="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="c76" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;fontSize=13;" value="&lt;b&gt;Leyenda&lt;/b&gt;" vertex="1">
+          <mxGeometry height="25" width="200" x="1400" y="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="c77" parent="1" style="point;html=1;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="1400" y="1135" as="geometry" />
+        </mxCell>
+        <mxCell id="c78" parent="1" style="point;html=1;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="1470" y="1135" as="geometry" />
+        </mxCell>
+        <mxCell id="c79" edge="1" parent="1" source="c77" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#1f6fd1;fontSize=10;labelBackgroundColor=#ffffff;" target="c78" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c80" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;verticalAlign=middle;" value="VLAN 10 OFICINA (acceso)" vertex="1">
+          <mxGeometry height="20" width="240" x="1480" y="1125" as="geometry" />
+        </mxCell>
+        <mxCell id="c81" parent="1" style="point;html=1;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="1400" y="1165" as="geometry" />
+        </mxCell>
+        <mxCell id="c82" parent="1" style="point;html=1;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="1470" y="1165" as="geometry" />
+        </mxCell>
+        <mxCell id="c83" edge="1" parent="1" source="c81" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#2e9e44;fontSize=10;labelBackgroundColor=#ffffff;" target="c82" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c84" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;verticalAlign=middle;" value="VLAN 20 MOVILES" vertex="1">
+          <mxGeometry height="20" width="240" x="1480" y="1155" as="geometry" />
+        </mxCell>
+        <mxCell id="c85" parent="1" style="point;html=1;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="1400" y="1195" as="geometry" />
+        </mxCell>
+        <mxCell id="c86" parent="1" style="point;html=1;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="1470" y="1195" as="geometry" />
+        </mxCell>
+        <mxCell id="c87" edge="1" parent="1" source="c85" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#e07b00;fontSize=10;labelBackgroundColor=#ffffff;" target="c86" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c88" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;verticalAlign=middle;" value="VLAN 30 IMPRESION (acceso)" vertex="1">
+          <mxGeometry height="20" width="240" x="1480" y="1185" as="geometry" />
+        </mxCell>
+        <mxCell id="c89" parent="1" style="point;html=1;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="1400" y="1225" as="geometry" />
+        </mxCell>
+        <mxCell id="c90" parent="1" style="point;html=1;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="1470" y="1225" as="geometry" />
+        </mxCell>
+        <mxCell id="c91" edge="1" parent="1" source="c89" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#8e44ad;fontSize=10;labelBackgroundColor=#ffffff;" target="c90" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c92" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;verticalAlign=middle;" value="VLAN 40 CLIENTES" vertex="1">
+          <mxGeometry height="20" width="240" x="1480" y="1215" as="geometry" />
+        </mxCell>
+        <mxCell id="c93" parent="1" style="point;html=1;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="1730" y="1135" as="geometry" />
+        </mxCell>
+        <mxCell id="c94" parent="1" style="point;html=1;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="1800" y="1135" as="geometry" />
+        </mxCell>
+        <mxCell id="c95" edge="1" parent="1" source="c93" style="endArrow=none;html=1;strokeWidth=3;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" target="c94" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c96" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;verticalAlign=middle;" value="Troncal IEEE 802.1Q" vertex="1">
+          <mxGeometry height="20" width="240" x="1810" y="1125" as="geometry" />
+        </mxCell>
+        <mxCell id="c97" parent="1" style="point;html=1;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="1730" y="1165" as="geometry" />
+        </mxCell>
+        <mxCell id="c98" parent="1" style="point;html=1;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="1800" y="1165" as="geometry" />
+        </mxCell>
+        <mxCell id="c99" edge="1" parent="1" source="c97" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#c0392b;fontSize=10;labelBackgroundColor=#ffffff;" target="c98" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c100" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;verticalAlign=middle;" value="Enlace WAN / fibra" vertex="1">
+          <mxGeometry height="20" width="240" x="1810" y="1155" as="geometry" />
+        </mxCell>
+        <mxCell id="c101" parent="1" style="point;html=1;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="1730" y="1195" as="geometry" />
+        </mxCell>
+        <mxCell id="c102" parent="1" style="point;html=1;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="1800" y="1195" as="geometry" />
+        </mxCell>
+        <mxCell id="c103" edge="1" parent="1" source="c101" style="endArrow=none;html=1;strokeWidth=3;strokeColor=#c0392b;fontSize=10;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" target="c102" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c104" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;verticalAlign=middle;" value="Túnel VPN IPsec" vertex="1">
+          <mxGeometry height="20" width="240" x="1810" y="1185" as="geometry" />
+        </mxCell>
+        <mxCell id="c105" parent="1" style="point;html=1;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="1730" y="1225" as="geometry" />
+        </mxCell>
+        <mxCell id="c106" parent="1" style="point;html=1;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="1800" y="1225" as="geometry" />
+        </mxCell>
+        <mxCell id="c107" edge="1" parent="1" source="c105" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#1f6fd1;fontSize=10;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" target="c106" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c108" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;verticalAlign=middle;" value="Enlace inalámbrico 802.11ac" vertex="1">
+          <mxGeometry height="20" width="240" x="1810" y="1215" as="geometry" />
+        </mxCell>
+        <mxCell id="c109" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;" value="&lt;b&gt;Estándares por nivel de la arquitectura&lt;/b&gt; · IP públicas de ejemplo: RFC 5737&lt;table style=&#39;border-collapse:collapse;font-size:13px;margin-top:4px&#39;&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Nivel / función&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Equipos&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Estándares&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;WAN / acceso del ISP&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;ONT, fibra&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;ITU-T G.984 (GPON) · RFC 6598 (CGNAT)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Interconexión de sedes&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;PUN-R1 ↔ JUL-R1&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;IPsec RFC 4301 · ESP RFC 4303 · IKEv2 RFC 7296 · NAT-T RFC 3948&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Núcleo colapsado (L3)&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;PUN-R1, JUL-R1&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;RFC 1918 · 4632 (VLSM) · 3022 (NAT/PAT) · 2131 (DHCP) · 1034/1035 (DNS) · 5905 (NTP)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Acceso cableado (L2)&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;PUN-SW1, JUL-SW1&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;IEEE 802.3ab · 802.1Q · 802.1w (RSTP) · 802.3af/at (PoE)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Acceso inalámbrico&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;PUN-AP1, JUL-AP1&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;IEEE 802.11ac · 802.11i (WPA2)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Gestión y monitoreo&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;VLAN 99, The Dude&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;SSH RFC 4251–4254 · SNMPv3 RFC 3411–3418 · Syslog RFC 5424 · ICMP RFC 792&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="200" width="1040" x="1400" y="1270" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="lld" name="Detalle LLD">
+    <mxGraphModel dx="2290" dy="1600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2480" pageHeight="1800" math="0" shadow="0">
+      <root>
+        <mxCell id="lld0" />
+        <mxCell id="1" parent="lld0" />
+        <mxCell id="c110" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;fontSize=13;" value="&lt;b style=&#39;font-size:22px&#39;&gt;Inca Lake — Detalle LLD: enrutamiento, servicios, puertos y continuidad&lt;/b&gt;&lt;br&gt;Las IP públicas son de ejemplo (RFC 5737 y rango CGNAT RFC 6598); se reemplazan por las que asigne el ISP." vertex="1">
+          <mxGeometry height="60" width="2000" x="40" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="c111" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;" value="&lt;b style=&#39;font-size:15px&#39;&gt;Tabla de enrutamiento PUN-R1&lt;/b&gt;&lt;table style=&#39;border-collapse:collapse;font-size:13px;margin-top:6px&#39;&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Destino&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Siguiente salto / interfaz&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Tipo&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;DA&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Nota&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;0.0.0.0/0&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;203.0.113.9 (ether1)&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Estática&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;1&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Salida a Internet por el ISP&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;192.168.10.0/27&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;vlan40-CLIENTES&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Conectada&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;0&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Gateway .1&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;192.168.10.32/28&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;vlan10-OFICINA&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Conectada&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;0&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Gateway .33&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;192.168.10.48/28&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;vlan20-MOVILES&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Conectada&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;0&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Gateway .49&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;192.168.10.64/29&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;vlan30-IMPRESION&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Conectada&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;0&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Gateway .65&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;192.168.10.72/29&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;vlan99-GESTION&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Conectada&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;0&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Gateway .73&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;10.99.99.0/24&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;wg-tecnico&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Conectada&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;0&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;VPN del técnico (WireGuard)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;192.168.20.0/24&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Política IPsec → JUL-R1&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Política&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;—&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;La política captura el tráfico antes de la ruta por defecto y lo cifra&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="300" width="1180" x="40" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c112" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;" value="&lt;b style=&#39;font-size:15px&#39;&gt;Tabla de enrutamiento JUL-R1&lt;/b&gt;&lt;table style=&#39;border-collapse:collapse;font-size:13px;margin-top:6px&#39;&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Destino&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Siguiente salto / interfaz&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Tipo&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;DA&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Nota&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;0.0.0.0/0&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;100.72.15.1 (ether1, DHCP del ISP)&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Dinámica (DHCP)&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;1&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;IP CGNAT; la ruta llega con el lease&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;192.168.20.0/27 … /29&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;vlan40, 10, 20, 30, 99&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Conectadas&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;0&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Mismo esquema que Puno&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;192.168.10.0/24&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Política IPsec → 203.0.113.10&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Política&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;—&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;JUL inicia la VPN (NAT-T UDP 4500)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;10.99.99.0/24&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Política IPsec → 203.0.113.10&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Política&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;—&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Respuestas al técnico vuelven por el túnel&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="220" width="1180" x="1260" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c113" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;" value="&lt;b style=&#39;font-size:15px&#39;&gt;Pools DHCP (iguales en Juliaca cambiando 10 por 20)&lt;/b&gt;&lt;table style=&#39;border-collapse:collapse;font-size:13px;margin-top:6px&#39;&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;VLAN&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Rango del pool&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Excluidas / fijas&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Gateway y DNS&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Lease&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Por qué&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#e1d5e7&#39;&gt;40 CLIENTES&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#e1d5e7&#39;&gt;192.168.10.2 – .30&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#e1d5e7&#39;&gt;.1 (gateway)&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#e1d5e7&#39;&gt;.1 / .1&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#e1d5e7&#39;&gt;1 h&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#e1d5e7&#39;&gt;Rotación de turistas y MAC aleatoria&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#dae8fc&#39;&gt;10 OFICINA&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#dae8fc&#39;&gt;192.168.10.34 – .46&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#dae8fc&#39;&gt;.33&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#dae8fc&#39;&gt;.33 / .33&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#dae8fc&#39;&gt;1 día&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#dae8fc&#39;&gt;Equipos fijos de la empresa&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d5e8d4&#39;&gt;20 MOVILES&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d5e8d4&#39;&gt;192.168.10.50 – .62&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d5e8d4&#39;&gt;.49&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d5e8d4&#39;&gt;.49 / .49&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d5e8d4&#39;&gt;8 h&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d5e8d4&#39;&gt;Una jornada laboral&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffe6cc&#39;&gt;30 IMPRESION&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffe6cc&#39;&gt;Sin pool&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffe6cc&#39;&gt;.66 reservada por MAC&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffe6cc&#39;&gt;.65 / .65&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffe6cc&#39;&gt;—&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffe6cc&#39;&gt;La impresora siempre tiene la misma IP&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eeeeee&#39;&gt;99 GESTION&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eeeeee&#39;&gt;Sin DHCP&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eeeeee&#39;&gt;.73 R1 · .74 SW · .75 AP&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eeeeee&#39;&gt;—&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eeeeee&#39;&gt;—&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eeeeee&#39;&gt;Gestión con IP fija, nunca dinámica&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="230" width="1180" x="40" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="c114" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;" value="&lt;b style=&#39;font-size:15px&#39;&gt;Orden de NAT en PUN-R1 (srcnat)&lt;/b&gt;&lt;table style=&#39;border-collapse:collapse;font-size:13px;margin-top:6px&#39;&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;N.º&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Origen&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Destino&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Acción&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Por qué va en este orden&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;1&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;192.168.10.0/24&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;192.168.20.0/24&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Aceptar (sin NAT)&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Excepción VPN: si se traduce, no coincide con la política IPsec&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;2&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;10.99.99.0/24&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;192.168.20.0/24&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Aceptar (sin NAT)&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;El técnico llega a Juliaca con su IP real&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;3&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Todas las VLAN&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Salida ether1&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Masquerade (PAT)&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Todo lo demás sale con 203.0.113.10&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="160" width="1180" x="1260" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="c115" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;" value="&lt;b style=&#39;font-size:15px&#39;&gt;Parámetros IPsec (ambos extremos)&lt;/b&gt;&lt;table style=&#39;border-collapse:collapse;font-size:13px;margin-top:6px&#39;&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Fase&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Parámetro&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Valor&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;IKE (fase 1)&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Versión / autenticación&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;IKEv2 · clave precompartida de 32+ caracteres&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;IKE (fase 1)&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Cifrado / integridad / DH&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;AES-256-CBC · SHA-256 · grupo 14 (2048 bits) · vida 24 h&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Child SA (fase 2)&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Cifrado / integridad / PFS&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;AES-256-CBC · SHA-256 · PFS grupo 14 · vida 1 h&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Ambas&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;NAT-T / DPD&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;UDP 4500 con keepalive cada 20 s (mantiene abierto el CGNAT) · DPD 30 s&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Ambas&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;MSS&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Ajuste TCP a 1360 bytes para evitar fragmentación&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="200" width="1180" x="1260" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="c116" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;" value="&lt;b style=&#39;font-size:15px&#39;&gt;Mapa de puertos del switch (LLD)&lt;/b&gt;&lt;table style=&#39;border-collapse:collapse;font-size:13px;margin-top:6px&#39;&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Puerto&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;PUN-SW1&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;JUL-SW1&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Modo&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Seguridad&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;P1&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;PUN-R1 ether2&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;JUL-R1 ether2&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Troncal 10,20,30,40,99 · nativa 999&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Puerto confiable para DHCP snooping&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;P2&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;PUN-AP1 (PoE)&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;JUL-AP1 (PoE)&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Troncal 10,20,40,99 · nativa 999&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;PoE 802.3af/at&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;P3&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;PC-PUN-01&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;PC-JUL-01&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Acceso VLAN 10&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Port-security 1 MAC · BPDU Guard&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;P4&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;PC-PUN-02&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;IMP-JUL-01&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Acceso VLAN 10 / 30&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Port-security 1 MAC · BPDU Guard&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;P5&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;PC-PUN-03&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Apagado&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Acceso VLAN 10 / —&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Port-security 1 MAC&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;P6&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;IMP-PUN-01&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Apagado&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Acceso VLAN 30 / —&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Port-security 1 MAC&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;P7–P8&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Apagados&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Apagados&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;VLAN sin uso&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Shutdown&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="260" width="1180" x="40" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="c117" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;" value="&lt;b style=&#39;font-size:15px&#39;&gt;Plan de continuidad (disponibilidad sin sobredimensionar)&lt;/b&gt;&lt;table style=&#39;border-collapse:collapse;font-size:13px;margin-top:6px&#39;&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Falla&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Impacto&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Respuesta&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Tiempo estimado&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Corte de fibra en Puno&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Sin Internet en la oficina&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Ventas siguen por WhatsApp con datos móviles; reclamo al ISP&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Depende del ISP&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Corte de luz (frecuente)&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Se apaga toda la red&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;UPS de 600 VA para ONT, router y switch (unos S/ 250)&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;15–20 min de autonomía&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Falla de PUN-R1&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Sede sin red&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;hEX S de repuesto en frío + restaurar respaldo (.backup) que The Dude envía por correo&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;~30 min&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Falla de PUN-SW1&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;PC sin red&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;PC críticas directo a ether3–ether5 del router (VLAN 10)&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;~15 min&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Caída de la VPN&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Sin gestión ni impresión remota&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Cada sede sigue con su Internet; Netwatch avisa al técnico&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Sin impacto en ventas&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Falla de PUN-R1 vista desde Juliaca&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Monitoreo caído&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Netwatch en JUL-R1 alerta por correo/Telegram&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Aviso en &lt; 2 min&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="270" width="1180" x="1260" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="c118" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;" value="&lt;b style=&#39;font-size:15px&#39;&gt;Accesos de gestión&lt;/b&gt;&lt;table style=&#39;border-collapse:collapse;font-size:13px;margin-top:6px&#39;&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Quién&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Desde&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Hacia&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Protocolo&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Técnico externo&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;10.99.99.2 (WireGuard)&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;VLAN 99 de ambas sedes&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Winbox / SSH v2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;The Dude (PUN-R1)&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;192.168.10.73&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Todos los equipos&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;SNMPv3 authPriv · ping&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Equipos de red&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Ambas sedes&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;The Dude&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Syslog UDP 514 · NTP&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Gerente&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;—&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;—&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#ffffff&#39;&gt;Solo recibe alertas, no administra&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="170" width="1180" x="40" y="980" as="geometry" />
+        </mxCell>
+        <mxCell id="c119" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;spacing=4;" value="&lt;b&gt;Políticas de acceso: firewall stateful en PUN-R1 y JUL-R1 (en orden)&lt;/b&gt;&lt;table style=&#39;border-collapse:collapse;font-size:13px;margin-top:4px&#39;&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;N.º&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Cadena&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Regla&lt;/b&gt;&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#d9d9d9&#39;&gt;&lt;b&gt;Acción&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;1&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;input/forward&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;Conexiones establecidas o relacionadas&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;Aceptar&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#fdecea&#39;&gt;2&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#fdecea&#39;&gt;input/forward&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#fdecea&#39;&gt;Paquetes inválidos&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#fdecea&#39;&gt;Descartar&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;3&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;input&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;VLAN internas → router: DNS 53, DHCP 67, NTP 123&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;Aceptar&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;4&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;input&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;GESTION (ambas sedes) y 10.99.99.0/24 → router: Winbox 8291, SSH 22, SNMP 161, ICMP&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;Aceptar&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;5&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;input&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;Internet → IKE UDP 500/4500 y ESP (JUL-R1: solo desde 203.0.113.10)&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;Aceptar&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;6&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;input&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;Solo PUN-R1: Internet → WireGuard UDP 13231 (técnico)&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;Aceptar&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;7&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;input&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;Solo PUN-R1: GESTION (ambas sedes) → Syslog UDP 514 (The Dude)&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;Aceptar&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#fdecea&#39;&gt;8&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#fdecea&#39;&gt;input&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#fdecea&#39;&gt;Todo lo demás (incluida la WAN)&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#fdecea&#39;&gt;Descartar&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#fdecea&#39;&gt;9&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#fdecea&#39;&gt;forward&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#fdecea&#39;&gt;CLIENTES → 192.168.0.0/16&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#fdecea&#39;&gt;Descartar&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#fdecea&#39;&gt;10&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#fdecea&#39;&gt;forward&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#fdecea&#39;&gt;MOVILES → OFICINA y GESTION&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#fdecea&#39;&gt;Descartar&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;11&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;forward&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;OFICINA y MOVILES → IMPRESION (ambas sedes)&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;Aceptar&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;12&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;forward&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;OFICINA Puno ↔ OFICINA Juliaca (VPN)&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;Aceptar&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;13&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;forward&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;10.99.99.0/24 y The Dude → GESTION de ambas sedes: SSH, Winbox, SNMP, ICMP&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;Aceptar&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;14&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;forward&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;Todas las VLAN → Internet (CLIENTES 2 Mbps c/u)&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#eaf7ea&#39;&gt;Aceptar&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#fdecea&#39;&gt;15&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#fdecea&#39;&gt;forward&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#fdecea&#39;&gt;Todo lo demás&lt;/td&gt;&lt;td style=&#39;border:1px solid #999;padding:3px 6px;background:#fdecea&#39;&gt;Descartar&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;br&gt;&lt;span style=&#39;font-size:12px&#39;&gt;El tráfico que el router origina por la VPN (The Dude, Netwatch) sale con su IP de gestión (.73) como origen, para que coincida con la política IPsec.&lt;/span&gt;" vertex="1">
+          <mxGeometry height="430" width="1180" x="1260" y="1070" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

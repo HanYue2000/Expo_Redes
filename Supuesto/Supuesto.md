@@ -2,7 +2,7 @@
 title: "Trabajo Final — Versión terminada con supuestos"
 tags: [universidad, viii-semestre, redes-ii, trabajo-final, supuesto]
 created: 2026-12-12
-modified: 2026-12-13
+modified: 2026-12-16
 node_size: 13
 ---
 
@@ -12,7 +12,7 @@ node_size: 13
 
 Esta carpeta contiene el **trabajo final completo, listo para entregar**, hecho con los datos públicos de la **CAC San Juan del Oro** y con **supuestos** donde falta información de la cooperativa. Si la entrevista confirma o cambia algún dato, solo hay que actualizar lo que indica el registro de supuestos.
 
-Todo está en la **versión 2** (13/12/2026), corregida con las observaciones del docente: cada elemento de la red responde a una función real del negocio.
+Todo está en la **versión 3** (16/12/2026). La versión 2 corrigió las observaciones del video del docente: cada elemento de la red responde a una función real del negocio. La versión 3 aplica sus cinco indicaciones finales, sobre todo las normas por nivel jerárquico y la realidad del despliegue.
 
 ---
 
@@ -21,21 +21,22 @@ Todo está en la **versión 2** (13/12/2026), corregida con las observaciones de
 1. Trabajo_Final/
    1.1. Supuesto/
        1.1.1. Supuesto.md ← esta nota
-       1.1.2. Topologia-CAC-SJO-Iconos.drawio ← **entregable 1**: diagrama de 3 páginas, con iconos Cisco y franjas por capa (v2)
-       1.1.3. Presentacion-CAC-SJO.pptx ← **entregable 2**: 10 diapositivas con notas del orador (v2)
-       1.1.4. Informe-Tecnico-CAC-SJO.md (y su `.docx` y `.pdf`, v2)
+       1.1.2. Topologia-CAC-SJO-Iconos.drawio ← **entregable 1**: diagrama de 3 páginas, con iconos Cisco y franjas por nivel jerárquico (v3)
+       1.1.3. Presentacion-CAC-SJO.pptx ← **entregable 2**: 10 diapositivas con notas del orador (v3)
+       1.1.4. Informe-Tecnico-CAC-SJO.md (y su `.docx` y `.pdf`, v3)
        1.1.5. Registro-Supuestos-CAC-SJO.md
        1.1.6. Guion-Exposicion-CAC-SJO.md
-       1.1.7. HLD-CAC-SJO.png · LLD-CAC-SJO.png · Troubleshooting-CAC-SJO.png ← páginas del diagrama exportadas
-       1.1.8. Topologia-CAC-SJO.drawio ← **versión 1, superada: no se entrega**
-       1.1.9. CiscoSup.pkt ← maqueta en Packet Tracer de la versión 1 (**no es entregable**)
-       1.1.10. videoCorreciones.mp4 · COORDINACION.md ← observaciones del docente y coordinación entre agentes
+       1.1.7. Transcripcion-Video-Docente.md
+       1.1.8. HLD-CAC-SJO.png · LLD-CAC-SJO.png · Troubleshooting-CAC-SJO.png ← páginas del diagrama exportadas
+       1.1.9. Ficha-Entrevista-SJO.pdf ← preguntas P1–P16 y T1–T8 que confirmarían cada supuesto del registro
+       1.1.10. videoCorreciones.mp4 ← video del docente (solo en el disco, no se sube a GitHub)
 
 | Nota | Qué contiene | Cuándo usarla |
 |---|---|---|
-| [[Informe-Tecnico-CAC-SJO\|Informe técnico]] | La red completa: negocio, arquitectura, IP, VPN, seguridad, servicios, UPS, monitoreo, troubleshooting, costos y normas | Documentación del trabajo; repaso antes de la defensa |
+| [[Informe-Tecnico-CAC-SJO\|Informe técnico]] | La red completa: negocio, arquitectura, IP, VPN, seguridad, servicios, UPS, monitoreo, troubleshooting, costos y normas por nivel | Documentación del trabajo; repaso antes de la defensa |
 | [[Registro-Supuestos-CAC-SJO\|Registro de supuestos]] | Cada dato no confirmado, en qué se basa, qué pregunta lo confirma y qué cambia si es distinto | Después de la entrevista; si preguntan "¿esto es real?" |
 | [[Guion-Exposicion-CAC-SJO\|Guion de la exposición]] | Reparto, tiempos, qué decir en cada diapositiva y la pregunta más probable | Para ensayar |
+| [[Transcripcion-Video-Docente\|Transcripción del video]] | Lo que dijo el docente sobre la versión 1, minuto a minuto, y cómo quedó cada corrección | Para comprobar que no falta ninguna observación |
 
 ---
 
@@ -43,7 +44,7 @@ Todo está en la **versión 2** (13/12/2026), corregida con las observaciones de
 
 `Topologia-CAC-SJO-Iconos.drawio` tiene tres páginas:
 
-1. **1 - HLD:** las dos sedes por franjas, con la VLAN de cada equipo, la balanza por USB, las etiquetas **UPS** en lo que respalda y la tabla "para qué sirve cada parte".
+1. **1 - HLD:** las dos sedes por nivel jerárquico (WAN, núcleo colapsado y perímetro, acceso, acceso Wi‑Fi y servicios, equipos finales), con las normas de cada nivel en la columna derecha, las normas descartadas, la VLAN de cada equipo, la balanza por USB, las etiquetas **UPS** en lo que respalda y la tabla "para qué sirve cada parte".
 2. **2 - LLD:** puertos, tablas de VLAN `10.SEDE.VLAN.x`, direcciones fijas, rutas, matriz de acceso y los recuadros de la VPN, el DHCP y el UPS.
 3. **3 - Troubleshooting:** el mismo diagrama con los 15 puntos de falla (E1 a E15) y su tabla de respuestas.
 
@@ -63,25 +64,12 @@ Usa los **iconos Cisco** que draw.io trae incluidos, como el ejemplo de la rúbr
 | Raíz de spanning tree sin ningún bucle | Se quitó; queda RSTP por defecto con BPDU Guard |
 | IPsec: escenario, cómo se levanta, qué se necesita | VPN site-to-site con tres casos (servidor interno, administración remota, sincronización), crypto ACL y cinco pasos de IKEv2 con NAT-T |
 
-## Diferencias con el diseño de las notas TF
+## Versión 3: las cinco indicaciones finales
 
-Esta versión usa el nombre real de la cooperativa en lugar de "CCVS" y fija tres decisiones que las notas dejaban abiertas:
-
-| Tema | Notas TF | Esta versión | Por qué |
-|---|---|---|---|
-| Internet del valle | Fibra, satélite o radio | **Starlink**, detrás de CGNAT | No hay fibra en el valle; el radioenlace no es viable a esa distancia |
-| Switch de Juliaca | 24 puertos | **Uno de 48 puertos** | 31 PCs, 3 impresoras, 2 AP, servidor, NVR y enlace = 39 puertos |
-| Cámaras de la planta | En el switch principal | **Directo al NVR de 8 puertos PoE** | No ocupan puertos del switch ni necesitan uno aparte |
-
-## La maqueta en Packet Tracer (versión 1)
-
-`CiscoSup.pkt` reproduce la **versión 1** del diseño: no se actualizó a la versión 2 (direcciones, túnel, SJO-SW-02). El profesor pidió solo diagramas, así que **no se entrega**: sirve para practicar las fallas, con las diferencias de la tabla siguiente. Usuario de laboratorio `ti-admin`, clave `LabCAC2026` (solo para la maqueta).
-
-| En la maqueta (v1) | En la versión 2 |
+| Indicación del docente | Cómo queda |
 |---|---|
-| Direcciones `10.1.0.0/22` y `10.2.0.0/22` | `10.SEDE.VLAN.x` |
-| Túnel GRE sin cifrar, `172.16.12.0/30` (PT no activa IPsec IKEv2) | VPN IPsec por crypto ACL, sin red de túnel |
-| SJO-SW-02 para las cámaras | Cámaras en el PoE del NVR |
-| Cámaras simuladas con PCs; sin SNMPv3 | — |
-
-Probado en la maqueta: acopio SJO → servidor JUL, Admin → NVR y Wi‑Fi → Internet pasan; Wi‑Fi → red interna, Admin → cámaras y SSH desde Admin se bloquean; con la fibra de Juliaca caída, Internet sigue por 4G y el túnel cae (riesgo E1).
+| 1. Conocer el negocio | Diapositivas 1 y 2: cooperativa real, flujo de acopio, EUDR y 30 % de compras sin comprobante |
+| 2. La red da soporte al core business | Cada equipo nace de un paso del flujo; el acopio sigue aunque caiga la red |
+| 3. Calidad sobre cantidad | Cuadro "normas que no se usan" en el diagrama y en el informe: OSPF, LACP, MPLS, 802.1X, DNS propio y telemetría |
+| 4. Normas IEEE y RFC por nivel jerárquico | Modelo de dos capas con núcleo colapsado; cada franja del HLD lleva sus normas; §16 del informe por nivel |
+| 5. Realidad del despliegue | Starlink por falta de fibra, 4G (S2), gabinete con UPS, antenas con puesta a tierra y cableado Cat 6 de hasta 90 m (S21), fibra GPON (S22) |
