@@ -53,8 +53,20 @@ Todas las preguntas probables, cada una con su respuesta lista para decir en voz
 | "¿Qué hace la empresa y cómo gana dinero?" | "Compra el café de sus 1 200 socios en la planta de San Juan del Oro, controla su calidad y lo exporta desde Juliaca como café orgánico y de comercio justo. Vende unas 400 toneladas al año, unos 6,3 millones de soles." |
 | "¿Cuál es su core business?" | "El acopio: comprar el café al socio. Por eso no depende de la red: la laptop registra la compra aunque no haya Internet y sincroniza después." |
 | "¿Qué problemas tiene, y cómo lo saben?" | "El 30 % de las compras no tenía comprobante, y la administración era el 53,8 % del costo de exportar, según la tesis de la UPeU. Además, la norma europea EUDR le exige la ubicación de cada parcela. Y la propia cooperativa tiene como objetivo un sistema de información eficiente." |
-| "¿Qué beneficio le da la red al negocio, y cuánto?" | "Cuesta, en el peor caso, unos 26 600 soles al año: el 0,4 % de las ventas. A cambio, respalda cada compra (hoy el 30 % no tiene comprobante, que estimamos en 1,3 millones de soles al año) y le permite cumplir la EUDR para seguir vendiendo a Europa. Basta con proteger el 2 % de esas compras para que se pague." |
-| "¿De dónde sale el 1,3 millones?" | "Es una estimación: si el café comprado vale alrededor del 70 % de las ventas (S), las compras son unos 4,4 millones, y el 30 % de eso es 1,3 millones." |
+| "¿Qué beneficio le da la red al negocio, y cuánto?" | "Cuesta, en el peor caso, unos 26 600 soles al año: el 0,4 % de las ventas. No se justifica por lo que ahorra, sino por el riesgo que evita. Lo que está en juego son los certificados: el premio Fairtrade (US$ 0,20 por libra) y el diferencial orgánico (US$ 0,40) suman US$ 0,60 por libra, unos 2 millones de soles al año sobre 400 toneladas. Aunque solo la cuarta parte se venda así, son unos 490 mil soles, 18 veces el costo de la red. Esos premios dependen de los registros de compras y de las parcelas, que la red lleva a Juliaca y respalda." |
+| "¿Entonces la red les hace ganar 1,3 millones?" | "No. Los 1,3 millones son las compras que hoy no tienen comprobante (30 % de unos 4,4 millones, si el café comprado es el 70 % de las ventas (S)). Es el monto que queda documentado, no una ganancia. El beneficio es evitar reparos tributarios y perder los certificados." |
+| "¿Esas ventas no son muy bajas?" | "Son conservadoras: usan el precio de 2019, US$ 197 por quintal. Coincide con el precio mínimo Fairtrade orgánico de entonces (US$ 1,90 por libra), y desde entonces el arábica subió mucho (en 2025 pasó de US$ 4 por libra). Con precios actuales la red pesa todavía menos." |
+| "¿La red da otro beneficio de negocio?" | "Sí: Comercial sabe cada día cuánto café hay y de qué calidad. Así cierra contratos de exportación sin vender más café del que tiene." |
+| "¿Y el programa de acopio? ¿Está en el presupuesto?" | "No: la red solo transporta los datos. El programa (registra la compra, emite la liquidación de compra electrónica y sincroniza con el servidor) es una partida aparte, comprada o desarrollada. Si la cooperativa ya tiene uno, se instala en la laptop y sincroniza por la VPN (S11)." |
+| "¿El ticket es el comprobante?" | "No. El ticket es el registro interno. El comprobante ante SUNAT, para comprar a productores sin RUC, es la liquidación de compra electrónica, y se envía a SUNAT por Internet: otra razón por la que la planta necesita conexión." |
+| "¿Qué gana el socio?" | "Un ticket con el peso y la humedad tomados de la balanza, no escritos a mano; el pesaje grabado en video; Wi‑Fi mientras espera; y un pago más rápido. En una cooperativa la asamblea de socios aprueba el gasto, y esa transparencia es lo que la convence." |
+| "¿Quién toma los puntos GPS de las parcelas?" | "Los inspectores internos que ya exige la certificación orgánica visitan cada parcela una vez al año: ahí se toma el punto. Para parcelas de hasta 4 ha la EUDR acepta un punto, no un polígono. El dato es pequeño: lo difícil es tomarlo en el campo, no transmitirlo." |
+| "¿Cuál es el mayor riesgo de seguridad?" | "No es el salto de VLAN: es el ransomware y el fraude por correo, por ejemplo un correo falso que cambia la cuenta donde el comprador paga un contrato. Por eso: correo con verificación en dos pasos y copias que el ransomware no alcance." |
+| "¿Las copias alcanzan?" | "Hoy son disco espejo y una copia semanal externa. El espejo no es una copia: un ransomware cifra los dos discos. Lo mejoraríamos con una copia diaria automática fuera de la oficina, desde el primer día, y la externa desconectada." |
+| "¿31 PCs en Juliaca, 9 en un laboratorio de catación?" | "Es un supuesto (S6). Si son menos, se compra un switch de 24 puertos y cambian las máscaras; el diseño no cambia." |
+| "¿Y una laptop del personal en la sala de reuniones?" | "En Juliaca solo hay Wi‑Fi de visitas, que no llega al servidor. Se agrega una red Wi‑Fi del personal hacia las VLAN 10 y 20, sin comprar equipos." |
+| "¿Y si roban el almacén durante un apagón?" | "El NVR no tiene UPS: el video no evita el robo y el UPS es caro para media hora. Si el café guardado lo amerita, un UPS pequeño solo para el NVR (unos 55 W) cuesta poco." |
+| "¿Cuándo se instala?" | "Antes de la cosecha, que cae en época de lluvias. Por eso todo se configura y prueba en Juliaca, VPN incluida, y se lleva listo en un solo viaje. Las primeras semanas, el acopio digital va en paralelo con el papel." |
 | "¿Por qué la balanza no tiene IP?" | "Va por USB a la laptop: así el pesaje funciona sin red, y la red solo sincroniza. Si la balanza tuviera Ethernet, iría en la VLAN 30 con IP fija." |
 | "¿Starlink y el servidor ya los tenía la cooperativa?" | "No, son parte de nuestra propuesta y están en el presupuesto. Suponemos que hoy solo tienen el módem del operador y registran el acopio en papel o Excel (S10 y S11). Starlink porque en el valle no hay fibra; el servidor para guardar las compras, las parcelas y el monitoreo. Si ya tuvieran Internet o un sistema en la nube, se aprovecha y se ajusta el costo." |
 | "¿Es viable siempre un servidor propio?" | "No siempre: conviene cuando hay quién lo mantenga, un lugar seguro y funciones locales que lo justifiquen. Aquí se cumple: un equipo guarda el acopio, las parcelas y los archivos y además hace el monitoreo; se paga una vez y los datos de los socios quedan en la cooperativa. Tiene disco espejo, copia externa fuera de la oficina y UPS; si se cae, la planta sigue comprando en la laptop. Si ya usaran la nube, se reduce a archivos y monitoreo." |
@@ -192,3 +204,50 @@ Todas las preguntas probables, cada una con su respuesta lista para decir en voz
 | "¿Cuánto cuesta la red?" | "Entre 15 250 y 36 500 soles de inversión, y de 500 a 1 200 soles al mes de Internet para las dos sedes (S). La inversión máxima es el 0,6 % de un año de ventas." |
 | "¿Se puede pagar?" | "Sí: repartida en 3 años con el Internet, es el 0,4 % de las ventas al año. Y al quitar lo que no tenía función ahorramos unos 9 mil soles frente a nuestra primera versión." |
 | "¿Cómo crece si abren otro acopio?" | "Con el mismo modelo: el bloque `10.3.0.0/16` está reservado, y se suma con una VPN más hacia Juliaca, sin cambiar las direcciones." |
+
+## 10. Argumentos rescatados de otros grupos
+
+Ideas de otros trabajos del curso (Royal Inn, Inca Lake, Plaza Vea, SENATI, Aeropuerto y Clínica), adaptadas a nuestro diseño. No cambian el diagrama, las diapositivas ni el informe: son respuestas orales. **No copiar** lo que ellos usan y nosotros descartamos (OSPF, HSRP, 802.1X, FortiGate, tres capas, LACP, MPLS): para 45 usuarios sería sobredimensionar.
+
+### 10.1 Para los tres
+
+| Pregunta | Respuesta |
+|---|---|
+| "¿Qué puntos únicos de falla tiene la red?" | "Un router, un switch y un servidor por sede, y los aceptamos a propósito: duplicarlos para 45 usuarios sería sobredimensionar. Los cubrimos así: copia de la configuración en el servidor para cambiar el router, monitoreo que avisa la caída del switch, y disco espejo más copia externa en el servidor. Si todo falla, la laptop de acopio sigue comprando sin red." |
+| "¿Qué temas del curso aplicaron?" | "Cada uno donde tiene función. **Aplicados:** núcleo colapsado, RSTP con PortFast y BPDU Guard, router-on-a-stick con 802.1Q, rutas estáticas más una flotante, IPsec, firewall con estado, NAT con la VPN exenta, DHCP, SNMPv3 y Syslog. **Descartados con motivo:** tres capas, LACP y OSPF (dos sedes, un camino y un switch), MPLS (no llega al valle), 802.1X y telemetría (desproporcionados)." |
+| "¿La red cumple la EUDR?" | "La red da la trazabilidad: los puntos GPS de las parcelas llegan al servidor por la VPN. Pero no certifica la EUDR; eso lo hace la cooperativa con su padrón y el auditor." |
+
+### 10.2 Cartagena: WAN, VPN y velocidad
+
+| Pregunta | Respuesta |
+|---|---|
+| "¿Les alcanzan 100 Mbps en Juliaca?" | "Sí. Se usan unos 49 Mbps a la vez, 75 con margen. Además, la ley de velocidad mínima obliga al operador a garantizar al menos el 70 % de lo contratado, unos 70 Mbps, más que el uso real." *Ley 31207, citada por dos grupos y no verificada: si hay duda, decir "la ley de velocidad mínima" sin el número. No aplicarla a Starlink, que no garantiza velocidad; por eso existe el 4G.* |
+| "¿Cómo saben que Starlink está detrás de CGNAT?" | "Porque la IP de la WAN del router está entre 100.64.0.0 y 100.127.255.255, el rango RFC 6598, y no coincide con la que muestra una página de 'cuál es mi IP'. Nadie la puede llamar desde Internet: por eso la planta inicia la VPN." |
+| "¿NAT-T no basta para que Juliaca llame a la planta?" | "No. NAT-T hace que el túnel atraviese el CGNAT, pero no permite recibir llamadas. Hace falta una IP pública en al menos un extremo, la fija de Juliaca. Por eso inicia SJO y el keepalive mantiene el camino abierto." |
+| "¿Hay doble NAT en Juliaca?" | "No: la ONT de la fibra va en modo bridge. Así la IP fija 203.0.113.10 queda directamente en el router, que recibe la VPN en UDP 500 y 4500. Con doble NAT la IP quedaría en la ONT y la VPN no llegaría." |
+| "La VPN está arriba y el ping funciona, pero los archivos grandes se cuelgan. ¿Por qué?" | "IPsec y NAT-T agregan cabeceras y el paquete ya no cabe en 1 500 bytes. Se ajusta el MSS de TCP, por ejemplo a 1 360, en la interfaz del túnel (`ip tcp adjust-mss 1360`)." |
+
+### 10.3 Churata: servicios, monitoreo y troubleshooting
+
+**Cada falla con el comando que la verifica** (idea de Plaza Vea):
+
+| Falla | Qué hace la red | Cómo se verifica |
+|---|---|---|
+| Se cae la fibra de JUL | La sonda IP SLA falla y la ruta flotante pasa a 4G | `show ip sla statistics` · `show ip route` |
+| La VPN no levanta | SJO reintenta; DPD detecta la caída | `show crypto ikev2 sa` · `show crypto ipsec sa` |
+| La VPN está arriba pero no pasa tráfico (E4) | El NAT traduce antes de cifrar | Los contadores de `show crypto ipsec sa` no suben; revisar la exención en la ACL de NAT |
+| Un usuario no recibe IP | El pool se agotó o el puerto está en otra VLAN | `show ip dhcp binding` · `show vlan brief` |
+| Alguien conecta un switch casero | BPDU Guard apaga ese puerto | `show interfaces status err-disabled` |
+
+| Pregunta | Respuesta |
+|---|---|
+| "El monitoreo deja de ver la planta. ¿Qué revisan?" | "En orden: 1) ¿la VPN está arriba? `show crypto ikev2 sa` en JUL-RT-01; 2) ¿llega el ping a `10.2.99.2` desde el servidor?; 3) ¿el firewall deja pasar UDP 161 desde `10.1.40.2` hacia la VLAN 99 de SJO?; 4) ¿coinciden el usuario y las claves de SNMPv3? Si la VPN está caída, SJO sigue comprando en la laptop y el técnico local revisa Starlink y el 4G." |
+| "¿Qué alertas atienden primero?" | "Según a cuántos usuarios afecta la falla. **P1:** routers, fibra, Starlink, 4G y VPN, porque deja sin servicio una sede. **P2:** switches, porque afecta un área. **P3:** servidor, AP, NVR y UPS, porque afecta un servicio. **P4:** cámaras, porque es un equipo. Si se cae la VPN se avisa la causa, no una alerta por cada equipo de SJO." |
+| "¿Por qué un préstamo de 1 hora en visitas?" | "Porque en cosecha llegan hasta 40 productores que van y vienen, y los celulares usan una MAC aleatoria. Con un préstamo de un día las direcciones se agotarían; con 1 hora vuelven rápido al pool. La /26 de SJO da 62 direcciones. En oficina el préstamo es de un día, porque son los mismos equipos." |
+
+### 10.4 Aguirre: negocio y dimensionamiento
+
+| Pregunta | Respuesta |
+|---|---|
+| "¿Por qué no 10 Mbps por cada trabajador?" | "Porque trabajadores no es lo mismo que usuarios a la vez. Los 31 de Juliaca no descargan todos al mismo tiempo: calculamos la mitad activa. Por eso unos 49 Mbps de uso real y no 310." |
+| "¿Cómo está la red hoy?" | "Suponemos (S10) solo el módem del operador: todo en una misma red, sin VLAN ni VPN, y el acopio en papel o Excel (S11). Por eso el 30 % de las compras no tenía comprobante. La red completa es nuestra propuesta." |

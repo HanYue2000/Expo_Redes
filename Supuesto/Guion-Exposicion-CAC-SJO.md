@@ -70,7 +70,7 @@ La nota individual tiene cuatro partes: exposición 2, dominio conceptual 3, jus
 >
 > *(paso 2)* Se pesa el café y se mide la humedad, porque de eso depende el precio. La balanza y el medidor van por USB a la laptop de acopio, que tiene un programa local. Así el acopio no se detiene aunque no haya Internet.
 >
-> *(paso 3)* La caja paga al socio y la laptop imprime el ticket. Eso ataca directamente el 30 % de compras sin comprobante.
+> *(paso 3)* La caja paga al socio y le entrega el comprobante: la liquidación de compra electrónica, que el programa de acopio envía a SUNAT por Internet. Eso ataca directamente el 30 % de compras sin comprobante. El ticket de la laptop es solo el registro interno.
 >
 > *(paso 4)* Cada pocos minutos, la laptop sincroniza las compras con el servidor de Juliaca a través de la VPN. Con eso, Administración paga, lleva la contabilidad y conoce la producción del día.
 >

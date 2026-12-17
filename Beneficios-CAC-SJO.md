@@ -35,7 +35,7 @@ Qué gana la cooperativa con la red, **por qué** lo gana y **cuánto**. Los mon
 
 | N.º | Beneficio | Por qué lo da la red | Cuánto |
 |---|---|---|---|
-| 1 | **Cada compra de acopio queda respaldada** | La laptop registra cada compra e imprime un ticket; la compra llega al servidor de Juliaca por la VPN y queda con copia | Si el café comprado vale alrededor del 70 % de las ventas (S), las compras son unos S/ 4,4 millones al año. El 30 % que hoy no tiene respaldo son **unos S/ 1,3 millones al año** que pasan a tener comprobante y registro |
+| 1 | **Cada compra de acopio queda respaldada** | La laptop registra cada compra; la caja entrega la liquidación de compra electrónica (el ticket es solo el registro interno); la compra llega al servidor de Juliaca por la VPN y queda con copia | Si el café comprado vale alrededor del 70 % de las ventas (S), las compras son unos S/ 4,4 millones al año. El 30 % que hoy no tiene respaldo son **unos S/ 1,3 millones al año** que pasan a tener comprobante y registro |
 | 2 | **Seguir vendiendo a Europa (EUDR)** | El padrón de parcelas con GPS sube por el Wi‑Fi `CAC-Campo` y la VPN al servidor, con copias. Sin geolocalización, el café no puede entrar a la Unión Europea | Se conservan las ventas a la UE (Alemania, por ejemplo). Si fueran la quinta parte de las ventas (S), son **unos S/ 1,3 millones al año** |
 | 3 | **Mantener los certificados** (orgánico, Fairtrade, SPP) | Las auditorías piden registros de compras y de trazabilidad; quedan ordenados en el servidor, con disco espejo y copia externa | Protege el precio más alto que se cobra por café certificado. No se cuantifica sin los contratos |
 | 4 | **Juliaca ve el acopio del mismo día** | La laptop sincroniza cada pocos minutos (S17) en lugar de esperar papeles que viajan 8 horas | Pagos y decisiones con datos del día. Es la base para medir los costos por etapa y atacar el 53,8 % de costo administrativo |
@@ -50,7 +50,8 @@ Qué gana la cooperativa con la red, **por qué** lo gana y **cuánto**. Los mon
 ## 3. ¿Se paga la red?
 
 - La red cuesta, en el peor caso, **S/ 26 600 al año**.
-- Eso es el **2 %** de los S/ 1,3 millones de compras que hoy no tienen respaldo (26 600 ÷ 1 323 000).
+- Lo que protege es el premio de los certificados: US$ 0,60/lb (Fairtrade 0,20 + orgánico 0,40) sobre 400 t son unos **S/ 2 millones al año**. Con solo la cuarta parte vendida así (S/ 490 mil), la red cuesta la dieciochoava parte.
+- Eso también es el **2 %** de los S/ 1,3 millones de compras que hoy no tienen respaldo (26 600 ÷ 1 323 000). Ese monto queda documentado: no es una ganancia.
 - **Basta con que la red evite perder o tener que justificar el 2 % de esas compras** para pagarse. O con que proteja el 2 % de las ventas a Europa.
 - Los viajes evitados (unos S/ 3 000) solos no la pagan. **La red no se justifica por ahorros de TI, sino porque protege lo que genera el dinero**: las compras a los socios y los mercados que exigen trazabilidad.
 
@@ -60,6 +61,8 @@ Qué gana la cooperativa con la red, **por qué** lo gana y **cuánto**. Los mon
 
 ## 4. Para responder en la defensa
 
-> "La red cuesta, en el peor caso, unos 26 600 soles al año: el 0,4 % de las ventas. A cambio, respalda cada compra del acopio: hoy el 30 % no tiene comprobante, que estimamos en 1,3 millones de soles al año. Y permite registrar las parcelas con GPS para cumplir la norma europea y seguir vendiendo a Europa. Basta con proteger el 2 % de esas compras para que la red se pague."
+> "La red cuesta, en el peor caso, unos 26 600 soles al año: el 0,4 % de las ventas. No se justifica por lo que ahorra, sino por el riesgo que evita. El premio Fairtrade y el diferencial orgánico suman US$ 0,60 por libra: unos 2 millones de soles al año sobre 400 toneladas. Aunque solo la cuarta parte se venda así, son 490 mil soles, 18 veces el costo de la red. Esos premios dependen de los registros de compras y de parcelas, que la red lleva a Juliaca y respalda. Y permite registrar las parcelas con GPS para cumplir la norma europea."
 
-**Si preguntan "¿de dónde salen esos montos?":** las ventas salen de la tesis de la UPeU (8 700 quintales a US$ 197). El 70 % del valor del café comprado y la parte que se vende a Europa son supuestos, y por eso se presentan como estimaciones.
+**Cuidado:** los S/ 1,3 millones del beneficio 1 son compras que quedan documentadas, **no una ganancia**. No decir "la red protege 1,3 millones".
+
+**Si preguntan "¿de dónde salen esos montos?":** las ventas salen de la tesis de la UPeU (8 700 quintales a US$ 197, precio de 2019, conservador). El premio Fairtrade (US$ 0,20/lb) y el diferencial orgánico (US$ 0,40/lb) son públicos (verificar la cifra vigente). El 70 % del valor del café comprado y la parte que se vende a Europa son supuestos, y por eso se presentan como estimaciones.
