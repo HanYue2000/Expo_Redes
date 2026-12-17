@@ -2,7 +2,7 @@
 title: "Informe técnico — Red de dos sedes para la CAC San Juan del Oro"
 tags: [universidad, viii-semestre, redes-ii, trabajo-final, supuesto, informe]
 created: 2026-12-12
-modified: 2026-12-15
+modified: 2026-12-16
 node_size: 8
 ---
 
@@ -26,7 +26,7 @@ La **Cooperativa Agraria Cafetalera San Juan del Oro Ltda.** compra el café de 
 La regla del diseño es que **cada equipo responde a una función del negocio, y lo que no la tiene se quita**. El resultado es una red del tamaño de la cooperativa, con unos 45 usuarios en total:
 
 - **Dos sedes unidas por una VPN site-to-site IPsec** sobre Internet. Juliaca tiene fibra con IP pública fija; San Juan del Oro usa Starlink detrás de CGNAT, por eso **la VPN la inicia la planta**.
-- **Un router con firewall y un switch por sede**, con VLAN por función y direcciones fáciles de leer: `10.SEDE.VLAN.x`.
+- **Un router con firewall y un switch por sede** (modelo jerárquico de dos capas, con núcleo colapsado), con VLAN por función y direcciones fáciles de leer: `10.SEDE.VLAN.x`.
 - **El acopio no depende de la red:** la laptop de acopio tiene la balanza y el medidor de humedad por USB y un programa local. La red solo sincroniza las compras con Juliaca.
 - **Un 4G de respaldo** en cada sede y un **UPS de 1 000 VA** que respalda solo la conexión y el servidor.
 - **Una sola persona de TI** administra todo desde Juliaca con SSH v2, SNMPv3 y Syslog.
@@ -100,6 +100,8 @@ La inversión es de **S/ 15 250 a 36 500** y el Internet de las dos sedes cuesta
 | 4G como respaldo | Segundo proveedor fijo | No existe en el valle; el 4G es barato y solo se usa en emergencias |
 | Servidor propio en Juliaca | Sistema en la nube | Se paga una vez y no por usuario al mes; los datos de los socios quedan en la cooperativa; y el mismo equipo hace el monitoreo y recibe el Syslog, que se necesitan igual. Si ya usan un sistema en la nube, el servidor se reduce a archivos y monitoreo |
 | SNMPv3 y Syslog | Telemetría | Para unos 12 equipos de red no se justifica |
+| Puertos libres apagados y VLAN fija por puerto | 802.1X con RADIUS | Exige un servidor RADIUS y configurar cada equipo; con unos 45 usuarios conocidos no se justifica |
+| Núcleo colapsado: el router hace de núcleo y distribución | Tres capas (núcleo, distribución y acceso) | Con un switch por sede no hay switches de acceso que agrupar en una capa de distribución |
 
 ---
 
@@ -107,7 +109,17 @@ La inversión es de **S/ 15 250 a 36 500** y el Internet de las dos sedes cuesta
 
 ![[HLD-CAC-SJO.png]]
 
-Cada sede tiene **tres niveles**: router con firewall, switch y equipos finales.
+Cada sede sigue el **modelo jerárquico de dos capas con núcleo colapsado**, el mismo en las dos sedes:
+
+| Nivel (franja del diagrama) | Equipos | Función |
+|---|---|---|
+| WAN | Fibra, Starlink, routers 4G | Salida a Internet, respaldo y transporte de la VPN |
+| Núcleo colapsado y perímetro (capa 3) | JUL-RT-01, SJO-RT-01 | Hace de núcleo y distribución: enruta entre VLAN y aplica el firewall. Además es el borde con Internet: NAT, DHCP y VPN |
+| Acceso (capa 2) | JUL-SW-01, SJO-SW-01 | Conecta los equipos, separa las áreas por VLAN y alimenta los AP |
+| Acceso Wi‑Fi y servicios | AP, servidor, NVR | Wi‑Fi por SSID y VLAN; acopio, monitoreo y video |
+| Equipos finales | PC, laptops, celulares, cámaras | Donde trabaja la gente |
+
+Tres capas, con núcleo y distribución separados, no se justifican: con un switch por sede no hay switches de acceso que agrupar. Las normas de cada nivel están en §16 y en la columna derecha del diagrama.
 
 | Sede | Equipos de red | Usuarios y equipos (S) |
 |---|---|---|
@@ -179,7 +191,7 @@ La VLAN 30 de la planta es /27 porque en cosecha se suman laptops y técnicos.
 ## 6. Conmutación y enrutamiento
 
 - **Troncal 802.1Q** entre el router y el switch de cada sede. El router tiene una subinterfaz por VLAN, que es su gateway.
-- **Un switch por sede**, sin enlaces redundantes entre switches. Por eso **no se configura la raíz de spanning tree**: no hay ningún bucle que cortar. RSTP (802.1w) queda activo, sin raíz ni prioridades configuradas, solo como protección.
+- **Un switch por sede**, sin enlaces redundantes entre switches. Por eso **no se configura la raíz de spanning tree**: no hay ningún bucle que cortar. RSTP (IEEE 802.1w, hoy dentro de 802.1Q) queda activo, sin raíz ni prioridades configuradas, solo como protección.
 - **PortFast y BPDU Guard** en los puertos de acceso. Si alguien une dos tomas de pared con un cable, el switch recibe su propio BPDU por ese puerto y lo apaga (E9).
 - **PoE (802.3at)** del switch solo para los AP. Las cámaras toman PoE del NVR.
 - **Puertos libres apagados**, para que nadie conecte un equipo sin autorización.
@@ -316,7 +328,7 @@ La planta cumple los tres casos que justifican una VPN:
 
 ## 10. Servicios de red
 
-### 10.1 DHCP: dónde está y quién lo usa
+### 10.1 DHCP (RFC 2131): dónde está y quién lo usa
 
 - **Dónde:** en el router de cada sede. El router ya es el gateway de cada VLAN, así que recibe directamente la petición del equipo y no necesita un relé. Además sigue funcionando si se cae la VPN.
 - **Con DHCP:** solo los equipos que consumen servicios: PC, laptops y celulares (VLAN 10, 20, 30 y 50).
@@ -364,6 +376,13 @@ La laptop de acopio tiene batería propia: el acopio no depende del UPS.
 **Capacidad:** 180 W × 1,25 de margen ÷ 0,6 de factor de potencia ≈ 375 VA. Alcanzaría un UPS de 650 VA, pero con una sola batería daría unos 10 minutos. Se elige uno de **1 000 VA interactivo con regulador incluido (AVR)**, de S/ 350 a 600 (S), para tener **unos 20–30 minutos** (S). No es un UPS en línea, que es el caro, y su regulador reemplaza al regulador aparte.
 
 Un corte de horas no se cubre: el acopio sigue en la laptop y sincroniza cuando vuelve la luz (E13).
+
+**Dónde van los equipos (S):** en cada sede, el router, el switch, el router 4G y el UPS van en un **gabinete de pared con llave** en la oficina de administración; en Juliaca, también el servidor y la ONT. Así comparten el UPS, el servidor llega a él por USB y nadie los manipula. Fuera del gabinete quedan:
+
+- **Las antenas:** la de Starlink en el techo de la planta y la del 4G donde haya mejor señal, con su cable hasta el gabinete. Llevan **puesta a tierra y protector contra sobretensiones**, porque en la selva son comunes las tormentas eléctricas.
+- **Los AP:** reciben energía por PoE desde el switch.
+
+El cableado es **Cat 6 (ANSI/TIA‑568.2‑D)**, con tramos de hasta 90 m desde el switch. Si el AP de exterior del patio de acopio queda más lejos, se usa fibra o un switch pequeño. Todo esto entra en la partida de cableado e instalación (§14).
 
 ---
 
@@ -419,7 +438,7 @@ Rangos de referencia (S), a confirmar con cotizaciones en tiendas peruanas. No i
 | Red de Juliaca | Router-firewall con IPsec, router 4G, switch 48 p. administrable, 2 AP Wi‑Fi 6, servidor con 2 discos y disco externo, NVR 4 c. PoE, UPS 1 000 VA | 6 600 – 16 300 |
 | Red de San Juan del Oro | Router-firewall con IPsec, kit Starlink (S/ 749–1 099), router 4G con antena, switch 24 p. administrable, 2 AP Wi‑Fi 6 (1 de exterior), NVR 8 c. PoE, UPS 1 000 VA | 4 350 – 11 000 |
 | Cámaras IP | 12 unidades, si no existen ya (S) | 1 800 – 4 200 |
-| Cableado e instalación | Ambas sedes (S) | 2 500 – 5 000 |
+| Cableado e instalación | Ambas sedes: cableado Cat 6, gabinetes y puesta a tierra de las antenas (S) | 2 500 – 5 000 |
 | **Total** | | **15 250 – 36 500** |
 
 | Servicio mensual | S/ al mes |
@@ -444,16 +463,20 @@ Rangos de referencia (S), a confirmar con cotizaciones en tiendas peruanas. No i
 
 ---
 
-## 16. Normas
+## 16. Normas por nivel jerárquico
 
-| IEEE | Uso | RFC | Uso |
+Cada norma corresponde al nivel donde trabaja y a una función de la red. Solo figuran las que el diseño usa; en el diagrama están en la columna derecha de cada franja.
+
+| Nivel | Función | IEEE, ITU-T o 3GPP | RFC |
 |---|---|---|---|
-| 802.3ab | Ethernet 1 Gb/s | 1918 · 4632 | Direcciones privadas · CIDR |
-| 802.3af/at | PoE | 2131 · 1035 | DHCP · DNS |
-| 802.1Q | VLAN y troncales | 3022 · 6598 | NAT · CGNAT |
-| 802.1w | RSTP | 4301 · 7296 · 3948 · 4303 | IPsec · IKEv2 · NAT-T · ESP |
-| 802.11ax | Wi‑Fi 6 | 4253 · 3414 | SSH · SNMPv3 |
-| | | 5424 · 5905 · 5737 | Syslog · NTP · IP de ejemplo |
+| WAN | Salida a Internet y respaldo | Fibra GPON, ITU‑T G.984 (S) · 4G LTE, 3GPP | CGNAT 6598 · IP de ejemplo 5737 |
+| WAN, entre sedes | VPN cifrada que inicia SJO | — | IPsec 4301 · ESP 4303 · IKEv2 7296 · NAT‑T 3948 |
+| Núcleo colapsado y perímetro | Enrutar entre VLAN, filtrar, traducir, dar direcciones y hora; detectar la caída del enlace | 802.1Q (subinterfaces) | Privadas 1918 · VLSM/CIDR 4632 · NAT 3022 · DHCP 2131 · NTP 5905 · ICMP 792 (sonda IP SLA) |
+| Acceso | VLAN por área, sin bucles y PoE para los AP | 802.1Q · 802.1w (RSTP, hoy dentro de 802.1Q) · 802.3ab · 802.3at · cableado Cat 6 ANSI/TIA‑568.2‑D | — |
+| Acceso Wi‑Fi y servicios | Wi‑Fi por SSID; monitoreo y gestión | 802.11ax · 802.11i (WPA2) y WPA3 | SNMPv3 3411–3418 · Syslog 5424 · SSH 4253 |
+| Equipos finales | PC, celulares y cámaras | 802.3ab · 802.11ax/ac · 802.3af (PoE del NVR a las cámaras) | DNS 1035 (el del proveedor) |
+
+**No se usan porque aquí no tienen función:** OSPF (RFC 2328), LACP (IEEE 802.1AX), MPLS (RFC 4364), 802.1X con RADIUS, DNS propio y telemetría (§3.2 y §3.4).
 
 ---
 

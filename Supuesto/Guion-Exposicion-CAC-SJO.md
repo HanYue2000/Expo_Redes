@@ -2,7 +2,7 @@
 title: "Guion de la exposición — CAC San Juan del Oro"
 tags: [universidad, viii-semestre, redes-ii, trabajo-final, supuesto, exposicion]
 created: 2026-12-12
-modified: 2026-12-15
+modified: 2026-12-16
 node_size: 8
 ---
 
@@ -86,15 +86,15 @@ La nota individual tiene cuatro partes: exposición 2, dominio conceptual 3, jus
 
 **Texto:**
 
-> *(señalar la nube)* Arriba está Internet. A la izquierda, Juliaca; a la derecha, San Juan del Oro. Las dos sedes tienen la misma estructura de tres niveles.
+> *(señalar la nube)* Arriba está Internet. A la izquierda, Juliaca; a la derecha, San Juan del Oro. Las dos sedes siguen el mismo modelo jerárquico: dos capas, con núcleo colapsado.
 >
-> *(router con muro)* Primer nivel: un router con firewall. Conecta la sede a Internet, hace la VPN, da el DHCP y es el gateway de cada VLAN. *(switch)* Segundo nivel: un solo switch por sede; en Juliaca, de 48 puertos, porque se usan 39. *(iconos de abajo)* Tercer nivel: las PC, los puntos de acceso Wi‑Fi, el servidor y el grabador.
+> *(franja naranja)* Núcleo colapsado y perímetro: un router con firewall hace de núcleo y de distribución, porque enruta entre las VLAN y aplica el firewall, y además es el borde con Internet: NAT, DHCP y la VPN. *(franja verde)* Capa de acceso: un solo switch por sede; en Juliaca, de 48 puertos, porque se usan 39. *(franja morada)* Acceso Wi‑Fi y servicios: los AP, el servidor y el grabador. *(abajo)* Los equipos finales. Tres capas, con núcleo y distribución aparte, no se justifican para un switch por sede y unos 45 usuarios.
 >
-> Es una red del tamaño de la cooperativa, unos 45 usuarios. Por eso quitamos lo que no tenía función: el segundo switch y el LACP de Juliaca, el switch aparte para cámaras, el NAS y el DNS local. Las cámaras se conectan directo a los puertos PoE del grabador.
+> *(columna derecha)* Cada nivel tiene sus normas: en la WAN, IPsec, IKEv2 y NAT‑T, porque Starlink está detrás de CGNAT; en el núcleo, NAT, DHCP y NTP; en el acceso, 802.1Q, RSTP y PoE+ para los AP; en el Wi‑Fi y los servicios, 802.11ax, SNMPv3 y Syslog. Lo que no tiene función no se usa: ni el segundo switch con LACP, ni el NAS, ni el DNS local, ni OSPF.
 >
 > *(panel derecho, paso por paso)* Sigamos una compra. Sale de la laptop de acopio, pasa por el switch y el router de la planta, que la cifra, cruza Internet por la VPN, entra por el router de Juliaca, baja al switch y llega al servidor, en la VLAN 40. Si algo falla, la compra se detiene en algún punto de este camino: así razonaremos el troubleshooting.
 
-**Pregunta probable:** "¿Por qué no hay un segundo router o switch por sede?" → Duplicaría el costo. El acopio no depende de la red y hay respaldo 4G, así que se acepta el riesgo.
+**Pregunta probable:** "¿Por qué no hay un segundo router o switch por sede?" → Duplicaría el costo. El acopio no depende de la red y hay respaldo 4G, así que se acepta el riesgo. **Otra:** "¿Por qué núcleo colapsado y no tres capas?" → Con un switch por sede no hay switches que agrupar en una capa de distribución, y el router ya enruta entre VLAN y filtra. Tres capas se justifican con varios switches de acceso por edificio.
 
 ### 4. Direccionamiento IP — Cartagena, 1,5 min
 
@@ -216,12 +216,12 @@ La nota individual tiene cuatro partes: exposición 2, dominio conceptual 3, jus
 ### Página 1 — HLD — Aguirre, 2 min
 
 1. **Cómo se lee** *(recorrer las franjas de arriba abajo)*
-   > "El diagrama se lee de arriba abajo: Internet, perímetro, conmutación, servicios y usuarios. A la izquierda, la sede 1, Juliaca, con el bloque 10.1.0.0/16. A la derecha, la sede 2, San Juan del Oro, con el 10.2.0.0/16. Las dos tienen la misma estructura."
+   > "El diagrama se lee de arriba abajo, por nivel jerárquico: WAN, núcleo colapsado y perímetro, acceso, acceso Wi‑Fi y servicios, y equipos finales. A la izquierda, la sede 1, Juliaca, con el bloque 10.1.0.0/16. A la derecha, la sede 2, San Juan del Oro, con el 10.2.0.0/16. Las dos tienen la misma estructura. En la columna derecha, cada franja tiene sus normas IEEE y RFC, y abajo a la derecha, las que descartamos porque no tienen función."
 2. **Internet** *(líneas naranjas y moradas)*
    > "Juliaca sale por fibra de 100 megas con IP fija. San Juan del Oro usa Starlink, con una dirección 100.64: está detrás de CGNAT. Cada sede tiene un 4G de respaldo, que solo se usa si cae el enlace principal."
 3. **VPN** *(línea roja)*
    > "Las sedes se unen por una VPN site-to-site IPsec. Solo cruza el tráfico interesante, entre 10.1 y 10.2. La inicia siempre San Juan del Oro, porque detrás de CGNAT nadie puede llamarla."
-4. **Perímetro y conmutación** *(router con muro, switch)*
+4. **Núcleo colapsado y acceso** *(router con muro, switch)*
    > "En cada sede, un router con firewall hace la VPN y el NAT, da el DHCP a las VLAN de usuarios y es el gateway .1 de cada VLAN. Baja un troncal 802.1Q a un solo switch. No hay raíz de spanning tree configurada, porque con un switch por sede no hay ningún bucle."
 5. **UPS** *(etiquetas naranjas)*
    > "Cada sede tiene un UPS de 1 000 VA. Respalda solo lo marcado con la etiqueta UPS: la antena o la ONT, el router, el switch, que alimenta los AP, el 4G y el servidor. El grabador no."
@@ -273,6 +273,10 @@ La nota individual tiene cuatro partes: exposición 2, dominio conceptual 3, jus
 | "¿Cómo cortan el Wi‑Fi de productores cuando la planta pasa al 4G?" | "Con la misma sonda IP SLA: un script del router (EEM) apaga la subinterfaz de la VLAN 50 mientras se usa el 4G y la enciende al volver Starlink. Una ACL de salida en el 4G no serviría, porque el NAT se aplica antes." |
 | "¿Cómo detectan que el grabador se cayó?" | "El servidor lo consulta por SNMP: en la matriz, Servidor → NVR está permitido, también el de la planta por la VPN." |
 | "Si las cámaras no pueden ir a Administración, ¿cómo responde el grabador?" | "El firewall recuerda las conexiones. La matriz dice quién puede iniciar; las respuestas vuelven solas." |
+| "¿Qué normas rigen en este nivel?" *(señala una franja)* | "WAN: IPsec, ESP, IKEv2 y NAT‑T, más el CGNAT de Starlink (RFC 6598). Núcleo: NAT RFC 3022, DHCP RFC 2131 y NTP RFC 5905. Acceso: 802.1Q, RSTP 802.1w y PoE+ 802.3at para los AP. Wi‑Fi y servicios: 802.11ax, SNMPv3 y Syslog. Equipos finales: 802.3ab y PoE 802.3af de las cámaras." |
+| "¿RSTP es 802.1w o 802.1D?" | "RSTP nació como 802.1w y luego quedó dentro de 802.1D-2004 y hoy de 802.1Q. Lo dejamos activo sin raíz configurada, solo contra un bucle por error." |
+| "¿Por qué no usan 802.1X?" | "Exige un servidor RADIUS y configurar cada equipo. Para unos 45 usuarios conocidos bastan los puertos libres apagados y una VLAN fija por puerto." |
+| "¿Dónde van físicamente los equipos?" | "En un gabinete de pared con llave junto al UPS, en la oficina de cada sede. Fuera quedan las antenas, con puesta a tierra por las tormentas de la selva, y los AP, que se alimentan por PoE. Cableado Cat 6, tramos de hasta 90 m (S)." |
 
 ---
 

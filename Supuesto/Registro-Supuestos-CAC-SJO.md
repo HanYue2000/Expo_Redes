@@ -2,7 +2,7 @@
 title: "Registro de supuestos — CAC San Juan del Oro"
 tags: [universidad, viii-semestre, redes-ii, trabajo-final, supuesto]
 created: 2026-12-12
-modified: 2026-12-15
+modified: 2026-12-16
 node_size: 8
 ---
 
@@ -21,7 +21,7 @@ La rúbrica acepta supuestos **si se dicen**: en el diagrama y las diapositivas 
 | # | Supuesto | Base | Se confirma con | Si la respuesta es distinta |
 |---|---|---|---|---|
 | S1 | El valle usa **Starlink**, detrás de **CGNAT** | No hay fibra: la red regional de PRONATEL no opera. Starlink es la opción disponible | P1, T1 | **Fibra o radio con IP pública:** cualquiera de las dos sedes puede iniciar la VPN; el resto no cambia. **Sin Internet:** la propuesta incluye contratarlo |
-| S2 | Hay **señal 4G** en el valle | El distrito tiene señal de algún operador, a verificar | P2 | **Sin señal:** se quita SJO-LTE-01. El acopio sigue sin conexión gracias a la app local, y se acepta el riesgo |
+| S2 | Hay **señal 4G** en el valle | El distrito tiene señal de alguno de los cuatro operadores móviles (Movistar, Claro, Entel o Bitel); se verifica con "Checa tu señal" de OSIPTEL | P2 | **Sin señal:** se quita SJO-LTE-01. El acopio sigue sin conexión gracias a la app local, y se acepta el riesgo |
 | S3 | Juliaca tiene **fibra de 100 Mbps con IP fija** | Hay varios operadores de fibra en Juliaca | P3 | **Sin IP fija:** se contrata, porque la VPN la necesita. **Otra velocidad:** se revisa el cálculo (necesita ≈ 75 Mbps) |
 | S4 | Solo hay **dos sedes** | Web oficial: oficina en Juliaca y acopio en San Juan del Oro | P4 | **Más locales:** cada uno es una sede más, con el bloque reservado `10.3.0.0/16` y su propia VPN hacia Juliaca (estrella). Con 4 o más sedes y caminos redundantes se justificaría OSPF |
 | S5 | El costo actual de Internet es desconocido | — | P5 | Permite comparar el costo actual con el propuesto en la diapositiva 10 |
@@ -50,6 +50,8 @@ La rúbrica acepta supuestos **si se dicen**: en el diagrama y las diapositivas 
 | S18 | Los **técnicos de campo** registran las parcelas con el celular (GPS) | La exigencia europea (EUDR) de demostrar el origen de cada lote | Pregunta adicional: ¿quién registra las parcelas para Europa? | **Lo hace otra empresa o un certificador:** se quita el SSID `CAC-Campo` |
 | S19 | **Consumos de los equipos** del UPS: ≈ 140 W en la planta y ≈ 180 W en Juliaca. El NVR con sus cámaras, que queda fuera, ≈ 55 W en la planta y ≈ 30 W en Juliaca | Consumos típicos de cada tipo de equipo | Ficha técnica de cada equipo | **Más carga:** se recalcula con la misma fórmula (W × 1,25 ÷ 0,6); 1 000 VA cubre hasta unos 480 W |
 | S20 | **Dos AP en Juliaca**: la recepción y la sala de reuniones son ambientes separados | Distribución típica de una oficina; un AP no cubre bien a través de los muros | Visita o plano de la oficina | **Un solo ambiente:** basta un AP; se ahorran ese equipo y un puerto del switch |
+| S21 | **Equipos de conexión y servidor en un gabinete de pared** junto al UPS, en la oficina de cada sede; antenas fuera con puesta a tierra; cableado Cat 6 con tramos de hasta 90 m | Equipos juntos comparten el UPS y quedan bajo llave; en la selva hay tormentas eléctricas; ANSI/TIA‑568.2‑D limita el tramo a 90 m | Visita o plano de cada sede | **Un tramo pasa de 90 m** (por ejemplo, el AP del patio de acopio): fibra o un switch pequeño. **No hay espacio para gabinete:** rack abierto en un ambiente con llave |
+| S22 | La fibra de Juliaca llega por **GPON** (ONT del operador, ITU‑T G.984) | Es la tecnología de fibra al cliente de los operadores en el país | Contrato o visita técnica del operador | **Fibra dedicada (Ethernet):** cambia solo la norma de la WAN; el diseño no cambia |
 
 ---
 
