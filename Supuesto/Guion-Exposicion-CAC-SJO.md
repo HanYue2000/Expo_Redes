@@ -170,7 +170,7 @@ La nota individual tiene cuatro partes: exposición 2, dominio conceptual 3, jus
 
 **Pregunta probable:** "¿Diferencia entre SNMP y Syslog?" → Con SNMP el servidor **pregunta** el estado cada pocos minutos; con Syslog el equipo **avisa** cuando pasa algo. Son complementarios. **Otra:** "¿Cómo saben que el UPS de la planta está en batería?" → En Juliaca el UPS avisa al servidor por USB. En la planta no hay servidor, pero el grabador no va al UPS: si deja de responder y el router sigue, es un corte de luz.
 
-### 9. Troubleshooting — Churata, 1,5 min
+### 9. Troubleshooting — expone Churata, 1,5 min (las preguntas son para los tres)
 
 **Texto:**
 
@@ -243,7 +243,7 @@ La nota individual tiene cuatro partes: exposición 2, dominio conceptual 3, jus
 4. **VPN, DHCP y UPS** *(recuadros de color)*
    > "En el recuadro rojo están los tres casos que justifican la VPN, lo que se necesita y los cinco pasos para levantarla. El azul explica el criterio del DHCP, y el naranja, qué respalda el UPS y cómo se calculó."
 
-### Página 3 — Troubleshooting — Churata, 1,5 min
+### Página 3 — Troubleshooting — expone Churata, 1,5 min (las preguntas son para los tres)
 
 1. **Método** *(círculos rojos)*
    > "Cada círculo rojo es un punto de falla, puesto en el sitio exacto. Para todos usamos los mismos cinco pasos: ubicar, seguir los caminos, separar lo que se cae de lo que sigue, detectar y resolver."

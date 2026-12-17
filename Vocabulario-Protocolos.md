@@ -158,4 +158,112 @@ Usan **802.3ab** por cable, **802.11ax/ac** por Wi‑Fi y **802.3af** en las cá
 | **Préstamo y reserva de DHCP** | Préstamo: cuánto dura la IP dada. Reserva: una MAC recibe siempre la misma IP |
 | **ONT y NVR** | ONT: equipo que convierte la fibra a Ethernet. NVR: grabador de las cámaras IP |
 | **Starlink** | Internet por satélites de órbita baja; entrega la conexión detrás de CGNAT |
+| **Mbps y MB/s** | La velocidad de Internet se vende en **megabits por segundo (Mbps)**. 1 byte = 8 bits, así que 100 Mbps ≈ 12,5 MB/s (megabytes por segundo, lo que muestra una descarga). 1 Gbps = 1 000 Mbps |
+| **Ancho de banda necesario** | Usuarios × 50 % conectados a la vez × 1,5 Mbps, más videollamadas, Wi‑Fi y tráfico entre sedes, con un 50 % de margen: Juliaca ≈ 75 Mbps (contrata 100) y la planta ≈ 26 Mbps (Starlink). El docente objetó los 2 Gbps de la versión 1: "31 usuarios no gastan ni 200 megas" |
 | **VA y W del UPS** | W = VA × factor de potencia. 180 W × 1,25 de margen ÷ 0,6 ≈ 375 VA; se elige uno de 1 000 VA para tener de 20 a 30 minutos |
+
+---
+
+## 10. Explicaciones ampliadas
+
+### 10.1 STP cuando no hay bucle
+
+**Lo que corrigió el docente** (video, minuto 07:28): en la versión 1 configuramos la raíz de Rapid Spanning Tree, y preguntó "¿dónde está un tercer switch que está haciendo loop para que él sea la raíz?". Elegir una raíz solo tiene sentido con varios switches unidos por caminos redundantes; nosotros tenemos **un switch por sede**.
+
+**Para qué sirve STP:**
+
+- Con dos caminos entre switches se forma un **bucle**: el broadcast da vueltas sin fin (**tormenta de broadcast**) y la red se cae en segundos.
+- STP **bloquea uno de los caminos** y lo deja de reserva. Para decidir cuál, elige un switch **raíz** y calcula los caminos desde él.
+- **RSTP (802.1w)** hace lo mismo, pero se recupera en segundos; el STP clásico (802.1D) tardaba de 30 a 50.
+
+**Por qué no configuramos raíz:** con un solo switch, ese switch ya es raíz de sí mismo. El router no participa en STP y no hay enlaces redundantes entre switches. Configurarla sería un comando sin función.
+
+**Por qué RSTP sigue activo:** un bucle también puede aparecer **por error humano**: alguien une dos tomas de pared con un cable (E9) o conecta un switch doméstico mal cableado.
+
+| Protección | Qué hace | Costo |
+|---|---|---|
+| **RSTP activo, sin configurar** | Viene encendido de fábrica: si aparece un bucle, bloquea un puerto | Ninguno |
+| **PortFast** en los puertos de los equipos | La PC empieza a trabajar al instante, sin esperar a STP | Una línea por rango de puertos |
+| **BPDU Guard** en esos mismos puertos | Si por un puerto de PC llega un mensaje de switch (BPDU), **apaga ese puerto** | Una línea por rango de puertos |
+
+**Ejemplo (E9):** alguien une dos tomas con un cable. El switch envía su BPDU por una toma y lo recibe por la otra; BPDU Guard apaga ese puerto, el resto de la red sigue y Syslog avisa a TI.
+
+**Cuándo sí se configura la raíz:** con dos o más switches unidos por enlaces redundantes, por ejemplo dos switches en Juliaca con dos cables entre ellos. Ahí se elige como raíz el switch central, para que el camino bloqueado sea el de reserva.
+
+### 10.2 SNMP y Syslog
+
+**La idea:** con **SNMP** el servidor **pregunta** a cada equipo cómo está; con **Syslog** cada equipo **avisa** qué pasó. SNMP es el médico que pasa visita cada pocos minutos y toma el pulso; Syslog es el timbre que el paciente toca cuando le pasa algo. Se usan juntos.
+
+| | SNMP | Syslog |
+|---|---|---|
+| **Quién inicia** | El servidor consulta a los equipos | El equipo envía el mensaje |
+| **Servidor** | JUL-SRV-01 (`10.1.40.2`), con Zabbix o LibreNMS (software libre) | El mismo JUL-SRV-01 |
+| **Equipos** | Routers, switches, AP y grabadores de las dos sedes | Los mismos |
+| **Puerto** | UDP 161 (consultas) y UDP 162 (*traps*) | UDP 514 |
+| **Norma** | SNMPv3, RFC 3411 a 3418 | RFC 5424 |
+| **Planta de San Juan del Oro** | El servidor la consulta por la VPN | Sus equipos envían por la VPN |
+| **Permiso en el firewall** | Servidor (VLAN 40) → gestión (VLAN 99) y grabadores | Gestión (VLAN 99) → servidor |
+
+**SNMP en detalle:**
+
+- Cada equipo tiene un **agente** que guarda sus datos en una base llamada **MIB**: estado de los puertos, uso del procesador, tráfico y tiempo encendido.
+- El servidor, que es el **gestor**, los consulta cada pocos minutos y arma gráficos y alertas.
+- Con los **traps** (UDP 162), el equipo avisa por su cuenta, sin esperar la consulta.
+- **Versión 3:** la v1 y la v2c envían la "comunidad", que hace de contraseña, en texto claro. La v3 **autentica** quién pregunta y **cifra** lo que viaja.
+
+**Syslog en detalle:**
+
+- Cada mensaje lleva una **severidad de 0 a 7**: 0 es emergencia y 7 es depuración.
+- Ejemplos en nuestra red: BPDU Guard apagó un puerto (E9), cayó la VPN (E3), alguien intentó entrar a un switch sin permiso (E14), el router pasó al 4G (E1 y E2).
+- **Necesita NTP:** si cada equipo tiene una hora distinta, no se puede reconstruir qué pasó primero.
+- **Por qué centralizarlo:** si un equipo se reinicia, pierde los mensajes guardados en él; en el servidor quedan.
+
+**Alertas que llegan a TI, por correo:**
+
+| Alerta | Cómo se detecta |
+|---|---|
+| Equipo caído | SNMP: deja de responder |
+| VPN caída | Syslog del router, y SNMP no llega a los equipos de la planta |
+| Paso al 4G | Syslog de la sonda IP SLA |
+| UPS en batería (Juliaca) | El UPS avisa al servidor por USB |
+| Corte de luz en la planta | El grabador, que no va al UPS, deja de responder y el router sigue |
+
+**Por qué no telemetría:** envía datos de forma continua y en tiempo real, y sirve para redes de cientos de equipos. Para unos 12 equipos de red bastan SNMP y Syslog. La rúbrica pide **evaluarla**: se descarta con esa justificación.
+
+### 10.3 Velocidad de Internet
+
+**Lo que objetó el docente** (video, minuto 02:24): la versión 1 tenía un enlace de **2 Gbps** para Juliaca. "Solo tienes 31 usuarios… 31 usuarios no gastan ni siquiera 200 megas en una red real." La velocidad tiene que salir de un cálculo, no de "más es mejor".
+
+**La unidad:**
+
+| Término | Qué es | Ejemplo |
+|---|---|---|
+| **bit (b)** | La unidad mínima de información | — |
+| **byte (B)** | 8 bits | Un archivo de 25 MB son 200 Mb |
+| **Mbps** | Megabits **por segundo**: así venden los proveedores | Fibra de 100 Mbps |
+| **MB/s** | Megabytes por segundo: lo que muestra una descarga | 100 Mbps ÷ 8 = 12,5 MB/s |
+| **Gbps** | 1 000 Mbps | Los 2 Gbps de la versión 1 eran 2 000 Mbps |
+
+Con 100 Mbps, un PDF de 25 MB (200 Mb) baja en unos **2 segundos**. La **bajada** es lo que se recibe; la **subida** es lo que se envía, como la propia imagen en una videollamada o la sincronización con el servidor.
+
+**Supuestos del cálculo (S):** 50 % de los usuarios conectados a la vez, 1,5 Mbps por usuario (correo, web, documentos y sistemas en la nube), 3 Mbps por videollamada y 50 % de margen para picos y crecimiento.
+
+| Paso | Juliaca (31 usuarios) | San Juan del Oro (13 usuarios) |
+|---|---|---|
+| Usuarios a la vez | 31 × 50 % = 15,5 | 13 × 50 % = 6,5 |
+| Consumo de esos usuarios | 15,5 × 1,5 ≈ 23 Mbps | 6,5 × 1,5 ≈ 10 Mbps |
+| Otros consumos | 2 videollamadas (6) + Wi‑Fi de visitas limitado (10) + tráfico con la planta (10) | Wi‑Fi de productores limitado (5) + 4 cámaras vistas a distancia (2) |
+| Subtotal | 49 Mbps | 17 Mbps |
+| Con el 50 % de margen | **≈ 75 Mbps** | **≈ 26 Mbps** |
+| Se contrata | **Fibra de 100 Mbps** con IP fija | **Starlink** |
+
+**Por qué los números son realistas:**
+
+- Lo que más consume son las personas: navegar, el correo y las videollamadas. Cada compra del acopio es un registro de pocos kilobytes.
+- La VPN mueve pocos megabytes al día: solo el tráfico interesante. Lo demás sale directo a Internet (*split tunnel*).
+- El grabador graba en local: las cámaras solo consumen Internet cuando alguien mira el video a distancia.
+- El Wi‑Fi de visitas está limitado a unos 2 Mbps por usuario y con un tope total.
+
+**En 4G:** tiene menos velocidad y datos limitados (S). Por eso, cuando la planta pasa al 4G, el router apaga el Wi‑Fi de productores (EEM) y queda solo lo esencial: administración, acopio y VPN.
+
+**Costo:** la fibra de 100 Mbps con IP fija cuesta unos S/ 250 a 600 al mes (S). Un enlace de 2 Gbps le daría a la cooperativa unas 27 veces lo que necesita (2 000 ÷ 75).
