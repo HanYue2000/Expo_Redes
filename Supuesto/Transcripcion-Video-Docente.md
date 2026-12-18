@@ -5,7 +5,7 @@ created: 2026-12-16
 modified: 2026-12-16
 node_size: 8
 ---
-
+-
 # Transcripción del video de correcciones del docente
 
 **Relacionadas:** [[Informe-Tecnico-CAC-SJO|Informe técnico]] · [[Guion-Exposicion-CAC-SJO|Guion de la exposición]]

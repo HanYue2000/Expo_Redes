@@ -16,12 +16,12 @@ Qué gana la cooperativa con la red, **por qué** lo gana y **cuánto**. Los mon
 
 ## 1. Cuánto cuesta la red
 
-| Concepto | Mínimo | Máximo |
-|---|---|---|
-| Inversión en equipos e instalación | S/ 15 250 | S/ 36 500 |
-| Internet de las dos sedes, al año | S/ 6 000 | S/ 14 400 |
+| Concepto                                                                 | Mínimo        | Máximo        |
+| ------------------------------------------------------------------------ | ------------- | ------------- |
+| Inversión en equipos e instalación                                       | S/ 15 250     | S/ 36 500     |
+| Internet de las dos sedes, al año                                        | S/ 6 000      | S/ 14 400     |
 | **Costo por año**, con la inversión repartida en 3 años de vida útil (S) | **S/ 11 100** | **S/ 26 600** |
-| Costo por año frente a las ventas (S/ 6,3 millones) | 0,2 % | **0,4 %** |
+| Costo por año frente a las ventas (S/ 6,3 millones)                      | 0,2 %         | **0,4 %**     |
 
 **Cálculo del máximo:** 36 500 ÷ 3 + 14 400 = 12 167 + 14 400 ≈ **S/ 26 600 al año**.
 

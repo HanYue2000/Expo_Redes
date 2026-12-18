@@ -2,7 +2,7 @@
 title: "Registro de supuestos — CAC San Juan del Oro"
 tags: [universidad, viii-semestre, redes-ii, trabajo-final, supuesto]
 created: 2026-12-12
-modified: 2026-12-16
+modified: 2026-12-18
 node_size: 8
 ---
 
@@ -21,7 +21,7 @@ La rúbrica acepta supuestos **si se dicen**: en el diagrama y las diapositivas 
 | # | Supuesto | Base | Se confirma con | Si la respuesta es distinta |
 |---|---|---|---|---|
 | S1 | El valle usa **Starlink**, detrás de **CGNAT** | No hay fibra: la red regional de PRONATEL no opera. Starlink es la opción disponible | P1, T1 | **Fibra o radio con IP pública:** cualquiera de las dos sedes puede iniciar la VPN; el resto no cambia. **Sin Internet:** la propuesta incluye contratarlo |
-| S2 | Hay **señal 4G** en el valle | El distrito tiene señal de alguno de los cuatro operadores móviles (Movistar, Claro, Entel o Bitel); se verifica con "Checa tu señal" de OSIPTEL | P2 | **Sin señal:** se quita SJO-LTE-01. El acopio sigue sin conexión gracias a la app local, y se acepta el riesgo |
+| S2 | Hay **señal 4G** en el valle | [Datos abiertos de OSIPTEL](https://www.datosabiertos.gob.pe/dataset/cobertura-de-servicio-m%C3%B3vil-por-empresa-operadora) (marzo de 2023), cobertura declarada en el distrito: **Claro**, 4G en Yanamayo y 3G en Pacchani, Belén y Pampas de Moho; **Movistar**, solo 2G en la capital, aunque registra 2 estaciones 4G; **Bitel y Entel**, nada. Ninguna declara 4G en la capital del distrito | "Checa tu señal" de OSIPTEL, prueba con chip de Claro y de Movistar en la planta, y P2 | **Sin señal:** se quita SJO-LTE-01. El acopio sigue sin conexión gracias a la app local, y se acepta el riesgo |
 | S3 | Juliaca tiene **fibra de 100 Mbps con IP fija** | Hay varios operadores de fibra en Juliaca | P3 | **Sin IP fija:** se contrata, porque la VPN la necesita. **Otra velocidad:** se revisa el cálculo (necesita ≈ 75 Mbps) |
 | S4 | Solo hay **dos sedes** | Web oficial: oficina en Juliaca y acopio en San Juan del Oro | P4 | **Más locales:** cada uno es una sede más, con el bloque reservado `10.3.0.0/16` y su propia VPN hacia Juliaca (estrella). Con 4 o más sedes y caminos redundantes se justificaría OSPF |
 | S5 | El costo actual de Internet es desconocido | — | P5 | Permite comparar el costo actual con el propuesto en la diapositiva 10 |

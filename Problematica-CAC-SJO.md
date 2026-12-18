@@ -5,7 +5,7 @@ created: 2026-12-16
 modified: 2026-12-16
 node_size: 8
 ---
-
+  
 # Problemática de la CAC San Juan del Oro
 
 **Relacionadas:** [[Negocio-CAC-SJO|Negocio]] · [[Beneficios-CAC-SJO|Beneficios]] · [[Vocabulario-Protocolos|Vocabulario de protocolos]]
@@ -16,13 +16,13 @@ Solo figuran problemas **con respaldo**: un dato y la fuente que lo demuestra. C
 
 ## 1. Problemas del negocio
 
-| N.º | Problema | Respaldo (el dato) | Fuente | Qué hace la red |
-|---|---|---|---|---|
-| 1 | **Compras de acopio sin respaldo** | El **30 %** de las compras no tenía comprobante válido ante SUNAT; la tesis califica el riesgo como "alto" | Tesis UPeU (2023), campaña 2019 | La laptop de acopio registra cada compra e imprime un ticket; la compra llega al servidor de Juliaca por la VPN |
-| 2 | **Costos administrativos muy altos** | La administración era el **53,8 %** del costo de exportar cada quintal | Tesis UPeU (2023) | Las compras llegan a Juliaca el mismo día, sin papeles que viajan 8 horas |
-| 3 | **No conoce sus costos por etapa** | Sus memorias anuales no tenían costos por etapa | Tesis UPeU (2023) | Con las compras registradas en el servidor se pueden calcular (fase 3 de la implementación) |
-| 4 | **Nueva exigencia europea (EUDR)** | El Reglamento (UE) 2023/1115 exige la **geolocalización de cada parcela** para demostrar que el café no viene de tierras deforestadas. La cooperativa participó en el taller del MIDAGRI sobre el tema en San Juan del Oro | MIDAGRI; PromPerú (Agraria.pe, 2026) | Los técnicos suben los puntos GPS por el Wi‑Fi `CAC-Campo` → VLAN 30 → VPN → servidor, con copias |
-| 5 | **La propia cooperativa reconoce la carencia** | Entre sus objetivos estratégicos están un "sistema de información y comunicación eficiente" y un "servicio informática acorde a la globalización" | Web oficial, sección "Nosotros" | La red es la base de ese objetivo |
+| N.º | Problema                                       | Respaldo (el dato)                                                                                                                                                                                                         | Fuente                               | Qué hace la red                                                                                                 |
+| --- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| 1   | **Compras de acopio sin respaldo**             | El **30 %** de las compras no tenía comprobante válido ante SUNAT; la tesis califica el riesgo como "alto"                                                                                                                 | Tesis UPeU (2023), campaña 2019      | La laptop de acopio registra cada compra e imprime un ticket; la compra llega al servidor de Juliaca por la VPN |
+| 2   | **Costos administrativos muy altos**           | La administración era el **53,8 %** del costo de exportar cada quintal                                                                                                                                                     | Tesis UPeU (2023)                    | Las compras llegan a Juliaca el mismo día, sin papeles que viajan 8 horas                                       |
+| 3   | **No conoce sus costos por etapa**             | Sus memorias anuales no tenían costos por etapa                                                                                                                                                                            | Tesis UPeU (2023)                    | Con las compras registradas en el servidor se pueden calcular (fase 3 de la implementación)                     |
+| 4   | **Nueva exigencia europea (EUDR)**             | El Reglamento (UE) 2023/1115 exige la **geolocalización de cada parcela** para demostrar que el café no viene de tierras deforestadas. La cooperativa participó en el taller del MIDAGRI sobre el tema en San Juan del Oro | MIDAGRI; PromPerú (Agraria.pe, 2026) | Los técnicos suben los puntos GPS por el Wi‑Fi `CAC-Campo` → VLAN 30 → VPN → servidor, con copias               |
+| 5   | **La propia cooperativa reconoce la carencia** | Entre sus objetivos estratégicos están un "sistema de información y comunicación eficiente" y un "servicio informática acorde a la globalización"                                                                          | Web oficial, sección "Nosotros"      | La red es la base de ese objetivo                                                                               |
 
 > [!tip] El argumento más fuerte
 > El problema 5 demuestra que **la cooperativa ya quiere** mejorar su información: no le imponemos nada, le damos la red que pide su propio plan. Los problemas 1 y 4 dicen **por qué es urgente**: compras sin respaldo y un mercado que exige trazabilidad.

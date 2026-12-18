@@ -2,7 +2,7 @@
 title: "Preguntas de la defensa y sus respuestas"
 tags: [universidad, viii-semestre, redes-ii, trabajo-final, defensa, preguntas]
 created: 2026-12-16
-modified: 2026-12-16
+modified: 2026-12-18
 node_size: 8
 ---
 
@@ -86,7 +86,12 @@ Todas las preguntas probables, cada una con su respuesta lista para decir en voz
 | "¿Cuál es el broadcast de la VLAN 20 de Juliaca?" | "Es `10.1.20.0/28`, que va en bloques de 16: el broadcast es `10.1.20.15`." |
 | "¿Por qué un /27 en Administración de Juliaca?" | "Necesita 16 direcciones. Un /28 da 14 útiles, no alcanza; un /27 da 30." |
 | "¿Cuántos puertos usa el switch de Juliaca?" | "39 de 48: 31 PCs, 3 impresoras, 2 AP, el servidor, el NVR y el enlace al router. Los 9 libres quedan apagados." |
-| "¿Por qué dos AP en Juliaca si el Wi‑Fi es solo para visitas?" | "Por cobertura: la recepción y la sala de reuniones son ambientes separados (S), y un solo AP no los cubre bien a través de los muros." |
+| "¿No son demasiados equipos para un solo switch en Juliaca?" | "No. Usamos 39 de 48 puertos y queda un 23 % para crecer. Un switch gigabit aguanta todos sus puertos a la vez; el límite real es Internet, de 100 Mbps, y el troncal de 1 Gb/s al router sobra para unos 30 usuarios. El riesgo de un solo switch lo aceptamos con la configuración respaldada y un equipo de reemplazo." |
+| "¿Cuándo pondrían un segundo switch?" | "Si se necesitan más de 48 puertos, si hay equipos a más de 100 m o en otro piso, o si la cooperativa exige que la red no se caiga nunca: ahí irían dos switches apilados." |
+| "¿Por qué dos AP en Juliaca si el Wi‑Fi es solo para visitas?" | "Por cobertura: la recepción y la sala de reuniones son ambientes separados (S), y un solo AP no los cubre bien a través de los muros. Si fuera un solo ambiente, bastaría uno." |
+| "¿Por qué en el diagrama hay un solo AP por sede?" | "Un ícono representa a cada grupo de equipos iguales, igual que las PC con «×14». La etiqueta dice AP‑01 y 02, y el LLD muestra sus dos puertos, Gi1/0/2 y Gi1/0/3, y sus IP de gestión .3 y .4." |
+| "¿Visitantes y socios no pueden usar un solo AP con VLAN?" | "Sí, y ya lo hacen: comparten el SSID CAC‑Visitas en la VLAN 50, porque los dos solo necesitan Internet. Un AP puede transmitir varios SSID, cada uno en su VLAN, como en la planta: CAC‑Campo va a la VLAN 30 y CAC‑Productores a la 50. Las VLAN separan a los grupos; los AP dan cobertura." |
+| "¿Para qué Wi‑Fi de visitas si no hay visitantes siempre?" | "En la planta los AP son de trabajo: los técnicos usan CAC‑Campo para subir las parcelas, y el Wi‑Fi de productores va en el mismo equipo para la cosecha. En Juliaca es para socios en asambleas y compradores en reuniones (S9); no es diario, pero evita que alguien preste la clave de la red interna. Si no se quisiera, basta un AP, o se agrega un SSID del personal en el mismo equipo." |
 | "¿Dónde está el bucle para la raíz de spanning tree?" | "No hay: un switch por sede. Por eso no configuramos raíz; solo BPDU Guard contra un cable mal conectado." |
 | "Si no hay bucle, ¿para qué dejan STP activo?" | "Por error humano: si alguien une dos tomas de pared con un cable o conecta un switch doméstico, se formaría un bucle. RSTP viene activo de fábrica, no cuesta nada, y BPDU Guard apaga ese puerto antes de que se caiga la red (E9)." |
 | "¿Qué pasaría si apagaran STP?" | "Un cable mal conectado provocaría una tormenta de broadcast: las tramas darían vueltas sin fin y tumbarían toda la sede en segundos." |
@@ -107,6 +112,9 @@ Todas las preguntas probables, cada una con su respuesta lista para decir en voz
 | "¿Cómo se levanta la VPN?" | "La planta envía IKE_SA_INIT al UDP 500 de Juliaca. Detectan el CGNAT y pasan al UDP 4500, NAT‑T. En la fase 1 se autentican y queda la SA IKE. En la fase 2 se crea la SA ESP para el tráfico interesante. Y un keepalive mantiene abierto el CGNAT; si cae la otra punta, DPD lo detecta y la planta vuelve a llamar." |
 | "¿Por qué ESP y no AH?" | "AH no cifra y no atraviesa NAT; con el CGNAT de Starlink no funcionaría." |
 | "¿Qué tráfico va por la VPN?" | "Solo el interesante: `10.1.0.0/16 ↔ 10.2.0.0/16`. Lo demás sale directo a Internet en cada sede." |
+| "Si no es seguro que haya 4G en San Juan del Oro, ¿por qué lo pusieron?" | "Es un supuesto (S2) que se verifica con «Checa tu señal» de OSIPTEL antes de comprar. Lo incluimos porque es el único respaldo posible en el valle, donde no hay un segundo proveedor fijo, y cuesta poco. Si no hay señal, se quita el router 4G sin cambiar nada más: el acopio sigue sin conexión con la app local y se acepta el riesgo." |
+| "¿Qué operadora usarían en la planta?" | "Probaríamos primero Claro y después Movistar. En los datos abiertos de OSIPTEL de marzo de 2023, son las únicas dos que declaran cobertura en el distrito: Claro declara 4G en el centro poblado de Yanamayo, y Movistar declara solo 2G en la capital, aunque registra dos estaciones 4G. Bitel y Entel no declaran nada ahí. Como el dato es de 2023, se confirma con «Checa tu señal» y una prueba con chip en la planta antes de comprar (S2). El router 4G sería liberado, para poder cambiar de operadora." |
+| "¿Y qué operadora usarían de respaldo en Juliaca?" | "Ahí las cuatro declaran 4G, según los mismos datos de OSIPTEL. Elegiríamos una distinta de la que da la fibra, para que una falla del mismo proveedor no tumbe los dos enlaces." |
 | "¿Por qué no MPLS?" | "Cuesta mucho más y no llega al valle." |
 | "¿Por qué no OSPF?" | "Con dos sedes y un solo camino no hay rutas que calcular: bastan rutas estáticas y una flotante por 4G. Se justificaría con 4 o más sedes y caminos redundantes." |
 | "¿Hay tres rutas entre las sedes: Starlink, el 4G y la VPN?" | "No. La VPN no es una ruta aparte: es un túnel que viaja por encima del enlace que esté activo. Cada sede tiene un enlace principal (fibra o Starlink) y un respaldo 4G." |
@@ -156,7 +164,8 @@ Todas las preguntas probables, cada una con su respuesta lista para decir en voz
 | Pregunta | Respuesta |
 |---|---|
 | "¿Diferencia entre SNMP y Syslog?" | "Con SNMP el servidor pregunta el estado cada pocos minutos; con Syslog el equipo avisa cuando pasa algo. Son complementarios." |
-| "¿Dónde está el servidor de monitoreo?" | "En JUL-SRV-01, en Juliaca, con Zabbix o LibreNMS, que son libres. Los equipos de la planta se consultan por la VPN y le envían su Syslog por la VPN." |
+| "¿Dónde está el servidor de monitoreo?" | "En JUL-SRV-01, en Juliaca, con Zabbix, que es libre. Los equipos de la planta se consultan por la VPN y le envían su Syslog por la VPN." |
+| "¿Qué hace Omada y qué hace Zabbix? ¿Por qué no usan la plataforma del fabricante?" | "Omada es el controlador de TP-Link: configura y administra desde un solo lugar sus propios equipos, y los vigila. Zabbix no configura: vigila y alerta sobre equipos de cualquier marca, por SNMP y Syslog. No usamos un controlador porque con 4 AP la configuración se hace una sola vez. Usamos Zabbix porque vigilamos equipos de distinto tipo: routers, switches, AP, NVR, UPS y servidor. Si toda la red fuera TP-Link, Omada podría bastar." |
 | "¿Por qué SNMPv3?" | "La v1 y la v2c envían la comunidad en claro; la v3 autentica y cifra." |
 | "¿Qué puertos usan SNMP y Syslog?" | "SNMP, UDP 161 para las consultas y UDP 162 para los traps, que son los avisos del propio equipo. Syslog, UDP 514." |
 | "¿Qué mensajes de Syslog les importan?" | "Un puerto apagado por BPDU Guard, la caída de la VPN, el paso al 4G y un intento de entrar a un switch sin permiso. Cada mensaje lleva una severidad de 0, emergencia, a 7, depuración." |

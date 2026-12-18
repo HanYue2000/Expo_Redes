@@ -2,7 +2,7 @@
 title: "Vocabulario de protocolos y normas"
 tags: [universidad, viii-semestre, redes-ii, trabajo-final, protocolos, vocabulario]
 created: 2026-12-16
-modified: 2026-12-17
+modified: 2026-12-18
 node_size: 8
 ---
 
@@ -2239,7 +2239,7 @@ Cada SA guarda: SPI, algoritmos, claves, número de secuencia y **tiempo de vida
 | **Concepto** | El servidor de monitoreo pregunta a cada equipo cómo está; el equipo puede avisar por su cuenta (*traps*) |
 | **Capa TCP/IP** | 4. Aplicación |
 | **Norma** | RFC 3411 a 3418 · UDP 161 (consultas) y 162 (*traps*) |
-| **En nuestra red** | Zabbix o LibreNMS en JUL-SRV-01 (`10.1.40.2`), hacia routers, switches, AP y NVR de las dos sedes |
+| **En nuestra red** | Zabbix en JUL-SRV-01 (`10.1.40.2`), hacia routers, switches, AP y NVR de las dos sedes |
 
 #### Resumen
 Con SNMP el servidor **pregunta**; con [[#Syslog|Syslog]] el equipo **avisa**. SNMP es el médico que pasa visita y toma el pulso cada pocos minutos; Syslog es el timbre que el paciente toca cuando le pasa algo. Se usan juntos.

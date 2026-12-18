@@ -2,7 +2,7 @@
 title: "Informe técnico — Red de dos sedes para la CAC San Juan del Oro"
 tags: [universidad, viii-semestre, redes-ii, trabajo-final, supuesto, informe]
 created: 2026-12-12
-modified: 2026-12-16
+modified: 2026-12-18
 node_size: 8
 ---
 
@@ -391,7 +391,7 @@ El cableado es **Cat 6 (ANSI/TIA‑568.2‑D)**, con tramos de hasta 90 m desde 
 | Elemento | Decisión | Por qué |
 |---|---|---|
 | Acceso a los equipos | SSH v2, solo desde la PC de TI, por la VLAN 99; los de la planta, por la VPN | SSH cifra; Telnet envía la clave en claro |
-| Software | Zabbix o LibreNMS en JUL-SRV-01 | Software libre, sin licencia |
+| Software | Zabbix en JUL-SRV-01 | Software libre, sin licencia |
 | SNMPv3 (RFC 3414) | El servidor consulta cada pocos minutos el estado de cada equipo | v1 y v2c envían la clave sin cifrar |
 | Syslog (RFC 5424) | Todos los equipos envían sus eventos al servidor | Saber qué pasó y cuándo |
 | Alertas | Equipo caído, VPN caída, paso al 4G, UPS en batería | Enterarse antes de que llamen los usuarios. El servidor las envía por correo, así que sale a Internet |
